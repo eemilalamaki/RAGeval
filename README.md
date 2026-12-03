@@ -3,36 +3,49 @@
 Setup (Windows): `python -m venv .venv`, then `.venv\Scripts\activate` and `pip install -r requirements.txt`.
 On Linux/macOS: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 Copy `.env.example` to `.env` and fill it in. Never commit `.env` or `assignment-2.md`.
-Run scripts from the repo root as `python src/<script>.py`.
+Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<script>`
 
-## Additions
-Evaluation-code changes after the freeze: the import fixes, the retry rules, retry=False for contract tests, and the --tag option on the rubric script. State that none of them touch the test set (hash unchanged).
+## Evaluation after the freeze
 
-Judge validation: the main judge, the Gemma comparison (87.8% agreement on four labels, 96.3% on correct-or-not), the rerun stability (93.9%), and the 8 of 11 agreement with your hand labels. State that the hand labels are yours and cover 11 hard cases.
+Evaluation-code changes made after the test set was frozen (none touch the test set; the SHA256 below is unchanged): package-style imports, UTF-8 and cache newline fixes, failed requests (status 0/429/502/503) retried and not cached, `retry=False` for contract tests, and a `--tag` option on `src/rubric.py` to repeat judge calls.
 
-Known test-set defect: n14145eb5 is labelled false-premise, but the verifier's own note says there is no false premise. It's kept in the raw results, excluded from the false-premise rate (2 of 5 instead of 2 of 6), and reported both ways. Also add that the README's statement about human review needs this caveat.
+| Order | Command | Needs |
+|---|---|---|
+| 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results\rubric_gemma.csv` and `--tag rep2 --out results\rubric_rep2.csv`) | judge model (VPN); replays from `data/llm_cache` |
+| 10 | `python src/agreement.py` | offline |
+| 11 | `python -m src.analyze` | offline |
+| 12 | `python -m src.pagecheck`, `python -m src.secondary`, `python -m src.secondary2` | offline |
 
-Page matching: page recall is strict, the ±1 tolerance is a sensitivity analysis only, and page_offset_check.csv documents the check. Say that gold pages are not offset globally.
+Judge models: main = [model name], second = [model name]. `data/llm_cache/judge.sqlite` is committed so judge calls replay without rerunning.
 
-Secondary-source answers: some correct answers come from papers citing the gold paper (for example CRADLE from 053 and 054). Both answer correctness and gold-source retrieval are reported.
+Outputs: `results/rubric_*.csv` (labels and reasons), `results/judge_agreement.csv`, `results/scores_by_type.csv` (bootstrap 95% intervals), `results/negatives.csv` (Wilson intervals), `results/page_offset_check.csv`, `results/figures/`. Raw endpoint responses are in `data/raw/`.
 
-Route equivalence: the chat and context routes returned identical contexts on the 12 rows checked, which is why retrieval metrics come from the context route.
+Request budget: [final count] of 950 used (counter in `data/raw/request_count.json`).
 
-Limits you already know: paraphrases are LLM-generated and unvalidated, and answer text varies between identical requests (4 of 10 identical).
+## Validation and known issues
 
-Reproduction commands: python -m src.rubric, src.agreement, src.analyze, src.pagecheck and src.secondary, in the order they run. Add the matplotlib dependency to requirements.txt.
+- Judge validation: second judge agrees with the main judge on 87.8% of answerable labels (four classes) and 96.3% on correct-or-not; a repeat of the main judge agrees with itself on 93.9%. The author's own labels on 11 hard cases agree with the rubric on 8 (these labels are not independent of the author).
+- Known test-set defect: `n14145eb5` is labelled false-premise, but the verifier's note says the question has no false premise. It stays in the raw results and is excluded from the false-premise rate (2 of 5 instead of 2 of 6). Human review covered 12 questions only, so other defects may remain.
+- Page matching: documents are matched by leading number, pages strictly. A ±1 page tolerance is reported as a post-hoc sensitivity analysis. The gold pages are not offset globally: 7 of 82 rows differ by one page, probably because chunks are labelled with their starting page.
+- Secondary-source answers: some correct answers come from papers that cite the gold paper (for example CRADLE from papers 053 and 054). Answer correctness and gold-source retrieval are reported separately.
+- The chat and context routes returned identical contexts on the 12 rows checked, so retrieval metrics use the context route.
+- Paraphrases for the robustness test are LLM-generated and not validated. Answer text varies between identical requests (4 of 10 questions gave identical answers three times).
+- Cold start: [idle interval, number of calls, no other endpoint calls during the run].
 
-Cache: note that data/llm_cache/judge.sqlite is committed so judge calls replay without re-running.
+## Coverage and unindexed papers
 
-Page matching: documents are matched by leading number, pages strictly by default, and a ±1 tolerance is reported as a sensitivity analysis. State the strict and tolerant counts.
+- 7 papers missed both coverage probes (title/abstract query, then body-sentence query): 026, 072, 082, 106, 114, 122, 139.
+- The probes can miss indexed papers: paper 139 was retrieved by all 3 test questions that target it. Papers 082 and 122 returned nothing for all 8 test questions about them, so they are likely not indexed. 026, 072, 106 and 114 have no test questions.
+- No test question was dropped. Results are reported for all 102 questions, and as a split in `results/unindexed_split.csv`:
 
-Request budget: the final request counter (549 now, plus the cold-start calls). The cap is 950.
+| Group               | n  | Correct  | Refusal | Doc recall | Page recall | Context recall |
+| ------------------- | -- | -------- | ------- | ---------- | ----------- | -------------- |
+| Papers 082 and 122  | 8  | 2        | 6       | 0.00       | 0.00        | 0.25           |
+| All other questions | 74 | 48 (65%) | 6 (8%)  | 0.95       | 0.66        | 0.68           |
 
-Cold-start procedure: the idle interval, the number of calls, and that no other endpoint calls ran during it.
+Recall figures exclude no questions; the split is a sensitivity analysis.
 
-File guide: what is in data/raw, results and prompts, and which script produces each file.
-
-Reproduction steps: the order of commands, which ones need VPN, and which replay from cache without any endpoint calls.
+- Coverage hits show a paper is at least partly indexed, not fully indexed.
 
 ## Test set (frozen)
 
@@ -64,13 +77,6 @@ Reproduction steps: the order of commands, which ones need VPN, and which replay
 | 7 | review `data/human_review.csv`, commit `data/testset.*` | done |
 | 8 | `collect.py`, `coverage.py`, `system_tests.py --part contract/consistency/paraphrase/cold` | endpoint (`--cache-only` replays `data/raw/`) |
 
-Not yet implemented: Ragas evaluation, judge validation, flagging, analysis, report drafting (see PLAN.md).
 
-Test set scripts:  python src/<script>.py      (fetch_data, sample_docs, generate_questions, verify_testset, negatives, build_testset)
-Evaluation stage:  python -m src.<script>      (collect, coverage, system_tests, and later scripts)
-
-## Next steps
-
-1. Review `client.py` and `collect.py`, then run `collect.py --limit 3`.
-2. Collect all 102 questions on both routes, then `coverage.py` and `system_tests.py`.
-3. Implement the Ragas, judge-validation, analysis and report scripts once the response format is known.
+Test set scripts:  `python src/<script>.py `     (fetch_data, sample_docs, generate_questions, verify_testset, negatives, build_testset)
+Evaluation stage:  `python -m src.<script> `     (collect, coverage, system_tests, and later scripts)
