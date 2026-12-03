@@ -37,6 +37,9 @@ Run scripts from the repo root as `python src/<script>.py`.
 
 Not yet implemented: Ragas evaluation, judge validation, flagging, analysis, report drafting (see PLAN.md).
 
+Test set scripts:  python src/<script>.py      (fetch_data, sample_docs, generate_questions, verify_testset, negatives, build_testset)
+Evaluation stage:  python -m src.<script>      (collect, coverage, system_tests, and later scripts)
+
 ## Next steps
 
 1. Review `client.py` and `collect.py`, then run `collect.py --limit 3`.

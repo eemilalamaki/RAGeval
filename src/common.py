@@ -3,7 +3,10 @@ import csv
 import json
 import re
 
-import config
+try:
+    from src import config
+except ImportError:
+    import config
 
 
 def load_documents() -> list[dict]:
