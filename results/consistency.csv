@@ -1,0 +1,11 @@
+id,type,chunk_jaccard_mean,answer_similarity_mean,chat_chunks_identical,identical_answers
+qc1b482ed,conceptual,1.0,0.703,True,False
+q4544462e,single_hop,1.0,0.813,True,False
+q5af21faf,single_hop,1.0,1.0,True,True
+qb4d082e7,conceptual,1.0,0.665,True,False
+q4c774462,single_hop,1.0,0.717,True,False
+q91848703,single_hop,1.0,0.759,True,False
+q40f92f24,single_hop,1.0,1.0,True,True
+q9711a04d,single_hop,1.0,0.942,True,False
+mfbbe52cd,numeric,1.0,1.0,True,True
+q84b23f7b,single_hop,1.0,1.0,True,True
