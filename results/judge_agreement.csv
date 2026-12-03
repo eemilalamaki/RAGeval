@@ -1,0 +1,7 @@
+comparison,part,n,agree,kappa
+stability main vs rerun,answerable 4-way,82,0.939,0.895
+stability main vs rerun,answerable correct-or-not,82,0.963,0.924
+stability main vs rerun,negatives ok-or-not,20,0.95,0.875
+agreement main vs gemma,answerable 4-way,82,0.878,0.781
+agreement main vs gemma,answerable correct-or-not,82,0.963,0.922
+agreement main vs gemma,negatives ok-or-not,20,0.9,0.733

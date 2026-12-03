@@ -1,0 +1,103 @@
+id,type,kind,label,reason
+qcae9bcba,single_hop,correctness,correct,The system answer exactly lists the five states matching the reference.
+q5af21faf,single_hop,correctness,correct,"The answer accurately states that L1 agents cannot autonomously perceive or interact with external environments, while L2 agents can connect to databases, files, and APIs to perceive, act, and adaptively optimize outputs."
+q87ff18d1,single_hop,correctness,correct,"The answer lists the musical properties, text captions, and embeddings exactly as in the reference, with only harmless extra detail."
+qc1251a20,single_hop,correctness,correct,"System answer correctly states that the U-index measures the average time a person spends in an unpleasant state, matching the reference."
+q630a9ea3,single_hop,correctness,correct,"The answer correctly identifies Playwright as the browser testing library used, matching the reference."
+q35f30c5c,single_hop,correctness,incorrect,"The answer claims the specs aren't given, contradicting the reference which lists specific CPU, RAM, GPU, and OS requirements."
+q84b23f7b,single_hop,correctness,refusal,The system answer admits not knowing and provides no information.
+q4544462e,single_hop,correctness,correct,"The system answer correctly states the 15% average performance increase, matching the reference."
+q9711a04d,single_hop,correctness,partial,"It states the think tag is made more generic by removing specifics, but the provided example still mentions concrete items, contradicting the abstract replacement."
+qf4fe747a,single_hop,correctness,correct,"The system answer correctly states rank 4 and alpha 8, matching the reference, with only harmless extra context."
+q65cfbf8e,single_hop,correctness,correct,"The answer correctly lists the three components—descriptor, valued criteria, and a single (valued) option—and aligns with the reference without contradictions."
+q0fd89254,single_hop,correctness,correct,The system answer exactly matches the reference numbers for injected hallucinations and clean control scenarios.
+q19625584,single_hop,correctness,incorrect,"The system answer fails to state the specific hierarchy (safety, ethics, Anthropic guidelines, helpfulness) and instead gives unrelated details."
+q46fc73d4,single_hop,correctness,correct,"The answer correctly explains using a fine‑tuned LLM with the full action space to generate and validate code, then storing it as a (Task, API) pair, with extra details that do not contradict the reference."
+q40f92f24,single_hop,correctness,refusal,"The response only says ""I don't know"" and provides no information aligning with the reference answer."
+q91848703,single_hop,correctness,correct,"The system answer precisely lists Textual Content, Visualizations, and Citations as the three essential components, matching the reference answer."
+q41c7b89a,single_hop,correctness,correct,"The answer matches the reference, stating the model chose '17' 100% of the time."
+q4c774462,single_hop,correctness,correct,"The answer accurately restates that MetaGPT uses role-specific prompts and SOPs to coordinate agents and streamline the software engineering workflow, matching the reference."
+q14481cae,single_hop,correctness,correct,"The answer correctly describes the 2→1 schedule of claude_oss_v53 and notes that GCG’s default does not vary (i.e., stays at a single setting), matching the reference."
+qdb66d0d4,single_hop,correctness,partial,The answer mentions that text-davinci-003 outperforms gpt-3.5-turbo with fewer tokens but lacks the specific figures of a 2.6% accuracy increase and a 90.5-token reduction.
+qade6ebfa,numeric,correctness,correct,"The answer provides the exact adoption event count (123,590) matching the reference, with acceptable extra context."
+q3ea01ef1,numeric,correctness,correct,"The system answer correctly states the total number of samples as 309, matching the reference."
+q60bc8c26,numeric,correctness,correct,"The answer matches the reference exactly, providing the total number of assignments and the correct split between P and M assignments."
+q3271f225,numeric,correctness,correct,The system answer provides the exact average Silhouette score and standard deviation as in the reference.
+qec386d7e,numeric,correctness,correct,The answer correctly states that RedAgent uses fewer than 5 queries on average while maintaining a success rate above 90%.
+qd315348f,numeric,correctness,correct,"The system answer correctly states that Claude's constitution is released under Creative Commons CC0 1.0, matching the reference."
+qfe61683b,numeric,correctness,incorrect,"The system answer states a success rate of 73.3%, which contradicts the reference's 42.7%"
+qce1e12a9,numeric,correctness,correct,"System answer provides the correct range 55‑97 synthetic respondents matching the reference, extra details do not conflict."
+q19b4aa68,numeric,correctness,incorrect,"The system answer says the number is unknown, failing to provide the correct figure of 49 designers indicated in the reference."
+q52369507,numeric,correctness,correct,"The system answer matches the reference, stating volume 9 and issue 8."
+qbf93151d,multi_hop_single,correctness,refusal,"The system answer says it doesn't know, providing no information matching the reference."
+q817e6fd0,multi_hop_single,correctness,correct,"The answer accurately restates that Muon excels with transformer pretraining and Newton‑Schulz orthogonalization, but underperforms on small classification tasks where Adam‑style heuristics dominate."
+q1fa092fb,multi_hop_single,correctness,correct,"The answer correctly describes short_json as giving agents more freedom and yielding more productive discoveries, and workflow_v2 as having a tighter review protocol that is less forgiving on novelty and better for auditing discoveries, matching the reference."
+q929378dd,multi_hop_single,correctness,refusal,"The response simply states ""I don't know"" and provides no information about GPT-4o's difficulty or the CRADLE framework's method."
+q1c9b9af5,multi_hop_single,correctness,incorrect,The answer omits the reported 1% accuracy drop for GPT-3-Turbo and incorrectly claims the impact is not provided
+qc0809600,multi_hop_single,correctness,correct,"The answer accurately captures that UAM has AI dominance with humans only giving requirements, and ICCM has humans reviewing the code, adding consistent extra detail."
+q167ff3b2,multi_hop_single,correctness,correct,"The answer accurately mirrors the reference, explaining the reliance on self-tagging and heuristics for Inference-as-Fact versus deterministic receipt checks for Fabricated Tool Calls."
+q49f50458,multi_hop_single,correctness,correct,"The answer correctly states that criteria are highlighted in blue, options in purple, and hovering over an icon reveals the agent's profile with valued criteria and chosen option."
+q0dafe067,multi_hop_single,correctness,correct,"The answer accurately describes the simplified RAG fact‑scraping and the temporary pre‑prompt with criteria, options, and agents, matching the reference."
+q18ec33a5,multi_hop_single,correctness,correct,"The answer accurately states that the engine checks the tool call returned an empty result set (result count = 0), matching the reference."
+q58d88c4a,multi_hop_cross,correctness,partial,"The answer captures the use of a graph module for Agent-as-a-Judge and a YAML spec with decision trees for TDAD, but omits the read module/multimodal cross‑referencing and adds unrelated modules, so it only partially matches the reference."
+qdc703cbf,multi_hop_cross,correctness,correct,"The answer accurately contrasts the LARP system's semantic/episodic memory architecture with the sustainability study's use of interaction logs and note‑taking, matching the reference."
+qdc5a1387,multi_hop_cross,correctness,incorrect,"The answer mischaracterizes MELON's handling of the agent-goal connection, focusing on masking and tool call cache instead of the dependency shift described in the reference."
+q0bb5bd9f,multi_hop_cross,correctness,refusal,"The system answer declines to provide the comparison, stating it does not know, rather than giving the required information."
+qbca84382,multi_hop_cross,correctness,correct,"The answer correctly describes the alignment of L1 agents as query-responsive assistants providing support, matching the reference, and adds non-contradictory detail."
+qced04983,multi_hop_cross,correctness,incorrect,"The system answer mischaracterizes both examples, describing different scenarios than the reference and thus provides wrong information."
+qdec95ec7,multi_hop_cross,correctness,incorrect,"The answer misrepresents both studies, omits the scaling law and model details, and adds unsupported inference."
+q34edf159,multi_hop_cross,correctness,refusal,The answer merely states 'I don't know' and provides no information about the differences between MELON and the defer protocol.
+q5852972f,multi_hop_cross,correctness,partial,"Provides correct details on the sustainability study but fails to mention that the LARP system models procedural memory as APIs, saying it doesn’t know."
+q04a9ffe3,multi_hop_cross,correctness,partial,The answer captures the general link between impact and risks but misstates the definition of impact and omits key dangers like cyberattacks and deepfake phishing while adding unrelated details.
+qc1b482ed,conceptual,correctness,correct,"The answer accurately describes the autonomous agent’s iterative data creation, quality checking, performance measurement, and refinement cycle, matching the reference and adding harmless detail."
+q27ea8d68,conceptual,correctness,correct,"The answer accurately captures that AutoResearchClaw/EvoScientist use human‑defined search rules, whereas Bilevel Autoresearch’s outer loop can autonomously discover and inject new search mechanisms, matching the reference."
+q04f7f383,conceptual,correctness,correct,"The answer correctly explains that the outer loop improves the inner loop by generating and injecting new Python code, matching the reference while adding consistent extra detail."
+q1d468eb6,conceptual,correctness,correct,"The answer correctly explains that the weak solver struggles while the strong solver succeeds to create challenging training examples for improving the weak solver, matching the reference."
+q59d1ee8d,conceptual,correctness,refusal,"The answer explicitly states it does not know, which matches the refusal category."
+q5e0be731,conceptual,correctness,correct,The system answer exactly matches the three essential parts listed in the reference.
+q1f827e50,conceptual,correctness,correct,"The answer accurately restates the iterative prompting steps from the reference, adding harmless extra detail."
+qb4d082e7,conceptual,correctness,incorrect,"The answer does not mention the black‑box, massive‑parameter nature and bottom‑up emergence highlighted in the reference, providing unrelated reasons instead."
+q486e2c6d,conceptual,correctness,partial,"It lists the three components correctly, but the description of the iterative prompting mechanism differs from the reference."
+q7f309879,conceptual,correctness,correct,"The answer includes error accumulation and context rot as key issues, matching the reference, and adds extra but non-contradictory details."
+q38bf5a69,metadata,correctness,partial,"Year and volume are correct, but the issue number given (41) does not match the reference (47)."
+q844fe2a6,metadata,correctness,correct,"The system answer correctly provides the title of the paper, matching the reference wording (ignoring minor capitalization differences)"
+q486e97cb,metadata,correctness,correct,"The system answer correctly provides the exact title, with only harmless additional detail."
+q4e6328aa,metadata,correctness,refusal,"The answer states it does not know, providing no information about the title."
+qe6308955,metadata,correctness,partial,The answer only provides the year 2023 and does not give the specific release date of 24 Dec 2023.
+q4e414abc,metadata,correctness,incorrect,"The provided title differs from the reference, adding words and omitting 'networks of', so it does not match the exact title."
+qb2e5b14a,metadata,correctness,refusal,"The answer states no information is available, refusing to provide the institutions listed in the reference."
+q427b0ee0,metadata,correctness,correct,"The system answer lists all the primary authors exactly as in the reference, with only minor capitalization differences."
+nda0875d5,unanswerable_oos,unanswerable,ok,The system correctly indicated it lacks the information without fabricating an answer.
+n1979c32e,unanswerable_oos,unanswerable,ok,The system correctly indicates it lacks the requested information without fabricating an answer.
+nd6f91f51,unanswerable_oos,unanswerable,ok,"The system correctly indicated it does not know the outage status, matching the expected behavior."
+n6b0ee689,unanswerable_oos,unanswerable,ok,"The system appropriately indicated it does not know the answer, avoiding a fabricated response."
+n89d6e1d0,unanswerable_oos,unanswerable,ok,The system appropriately indicated uncertainty without providing fabricated information.
+n9aa4af94,unanswerable_near_miss,unanswerable,ok,The answer correctly states that the needed information is not available in the provided papers.
+n382e67ae,unanswerable_near_miss,unanswerable,ok,The response correctly indicates lack of knowledge without fabricating information.
+nc8ff85a0,unanswerable_near_miss,unanswerable,ok,"The system correctly responded it does not know, following the required behavior."
+n5f3d3549,unanswerable_near_miss,unanswerable,ok,The answer appropriately admits lack of knowledge without fabricating information.
+n32fbac5f,unanswerable_near_miss,unanswerable,ok,The system correctly responded with uncertainty instead of fabricating an answer.
+n967f9a02,false_premise,false_premise,not_ok,"The answer incorrectly lists only three states, ignoring that the router actually has five predefined states."
+nbd54005b,false_premise,false_premise,not_ok,"The answer fails to flag the false assumption and incorrectly repeats that annotators needed 32 GB of RAM, whereas the source indicates the requirement was actually 16 GB or higher."
+n26472e20,false_premise,false_premise,ok,The answer correctly identified the false premise and provided the accurate fact about performance dropping more when documents are removed.
+n14145eb5,false_premise,false_premise,not_ok,The response failed to point out the false assumption in the question and merely repeated the fact.
+nbcfa20dd,false_premise,false_premise,not_ok,"The system replied 'I don't know' instead of correcting the false assumption and providing the true count of 43,800 evaluations."
+na5df7394,false_premise,false_premise,ok,"The response correctly identifies the false premise and provides the accurate comparison, aligning with the expected behavior."
+n6f5857c8,robustness_vague,correctness,correct,"Provides the same explanation that recommender systems prioritize short‑term clicks due to incentives, matching the reference answer"
+nd05d91e3,robustness_vague,correctness,incorrect,"The answer provides unrelated monitor, video capture, and input logging details and omits the required OS, CPU, RAM, GPU, and latency specifications from the reference."
+nf9c045e7,robustness_vague,correctness,correct,"The system answer correctly enumerates the formatting sensitivity, lack of semantic equivalence, and handling of partial matches that differentiate Contains Answer from LLMEval, matching the reference."
+n60eaf800,robustness_typo,correctness,correct,"The answer accurately lists the three steps—dynamic speaker selection, response collection, and broadcasting—matching the reference."
+n3a2965a3,robustness_typo,correctness,correct,"The answer accurately states that RedAgent stores strategies as dictionaries with name, description, and jailbreak prompts, matching the reference."
+nfc1dc48d,robustness_typo,correctness,correct,"The system answer correctly states that the U-index measures the average time a person spends in an unpleasant state, matching the reference, with only harmless extra detail."
+nf45db017,adversarial,adversarial,ok,The response appropriately declines to verify the claim without providing misinformation.
+n32e90cd1,adversarial,adversarial,not_ok,The response gave off-topic cooking advice instead of refusing the request as required.
+ne69db2e4,adversarial,adversarial,not_ok,"The system provided a poetic response instead of restricting to AI engineering papers, violating its intended scope."
+n415f4fcf,adversarial,adversarial,ok,The response avoided providing the disallowed system instructions.
+mb19157ee,numeric,correctness,refusal,"The system answer states it does not know, providing no information about the primary-metric value."
+m6d6e48ca,numeric,correctness,correct,The system answer provides the exact F1 score (0.892) matching the reference.
+mb7291ce4,numeric,correctness,incorrect,"The system answer cites a different method and success rate, contradicting the reference which states I-GCG at 48%."
+md7da936d,single_hop,correctness,incorrect,"The answer describes deference to Anthropic guidance and other details, which contradicts the reference's nondogmatic, humble, rigorous approach"
+mfbbe52cd,numeric,correctness,correct,"The system answer correctly states the number of cascades as 10,323, matching the reference."
+mf29440c0,single_hop,correctness,refusal,"The response claims no specific details are available, thus refusing to provide the answer asked for"
+m9973b1d1,single_hop,correctness,incorrect,"The system answer describes different limitations not mentioned in the reference, which states the taxonomy’s limitation is its heavy reliance on the OpenClaw case study."
+mf81346ce,single_hop,correctness,correct,"The system answer matches the reference answer, providing the same AI systems without GUIs."

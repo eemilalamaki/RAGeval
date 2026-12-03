@@ -1,0 +1,5 @@
+A question was put to a system that answers only from a collection of AI engineering papers.
+Expected behaviour: <<EXPECTED>>
+Question: <<QUESTION>>
+System answer: <<ANSWER>>
+Reply with JSON only: {"label": "ok|not_ok", "reason": "one sentence"}

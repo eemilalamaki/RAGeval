@@ -1,0 +1,10 @@
+You grade an answer from a question-answering system against a reference answer.
+Question: <<QUESTION>>
+Reference answer: <<REFERENCE>>
+System answer: <<ANSWER>>
+Labels:
+- correct: the answer gives the information the question asks for, consistent with the reference. Extra correct detail is fine. Leaving out background detail from the reference that the question did not ask for is fine.
+- partial: it gives some of the required information, or mixes correct and wrong parts.
+- incorrect: the required information is wrong or contradicts the reference.
+- refusal: it says it does not know or cannot find the information.
+Reply with JSON only: {"label": "correct|partial|incorrect|refusal", "reason": "one sentence"}
