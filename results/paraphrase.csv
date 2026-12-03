@@ -1,0 +1,21 @@
+id,type,paraphrase_no,paraphrase,chunk_jaccard,same_top_source,answer_similarity
+qc1b482ed,conceptual,1,"How does the Autodata framework employ an autonomous agent, functioning as a data scientist, to iteratively generate data, evaluate quality, assess performance, and optimize generation instructions?",1.0,True,0.671
+qc1b482ed,conceptual,2,"Describe the process by which the Autodata framework utilizes an autonomous agent designed to mimic a data scientist in its repetitive cycle of data creation, quality verification, performance measurement, and instruction refinement.",1.0,True,0.655
+q4544462e,single_hop,1,What is the percentage increase in average performance for ALFWorld tasks when a grounding agent is integrated into the AutoGen two-agent system?,0.667,True,0.407
+q4544462e,single_hop,2,"How much, in percentage terms, does the mean performance improve upon adding a grounding agent to the two-agent AutoGen system for tasks in ALFWorld?",1.0,True,0.456
+q5af21faf,single_hop,1,In what ways does the ability of L1 data agents to perceive and interact with their environment differ from that of L2 data agents?,0.667,True,0.931
+q5af21faf,single_hop,2,Compare the sensory capabilities and engagement levels of L1 versus L2 data agents regarding their surroundings.,1.0,True,0.897
+qb4d082e7,conceptual,1,What factors contribute to the difficulty of pinpointing the common risks associated with LLM agents?,0.667,True,0.52
+qb4d082e7,conceptual,2,What makes determining the collective risks of LLM agents such a challenging task?,0.429,True,0.399
+q4c774462,single_hop,1,How do specialized prompts and standard operating procedures within MetaGPT facilitate collaboration among agents when performing software engineering duties?,0.667,False,0.514
+q4c774462,single_hop,2,"By utilizing role-specific prompts and standard operating procedures, how does MetaGPT enable agents to cooperate on tasks related to software engineering?",0.667,True,0.488
+q91848703,single_hop,1,Identify the three fundamental elements required for a premier deep research report as defined by the RhinoInsight framework.,0.25,True,0.429
+q91848703,single_hop,2,What are the three core components that constitute a high-quality deep research report according to the guidelines of the RhinoInsight framework?,1.0,True,0.608
+q40f92f24,single_hop,1,What caused the guidance to prioritize extreme caution and maintain a balance between exploration and exploitation to be absent from the reviewed products and features?,0.25,False,0.043
+q40f92f24,single_hop,2,"For what reason were the directives regarding the trade-off between exploration and exploitation, as well as the recommendation for initial extreme caution, missing from the features or products under analysis?",0.25,False,0.054
+q9711a04d,single_hop,1,How does Anonymized Exemplar-CoT modify the think tag to increase its generality by removing references to specific objects and locations?,0.667,True,0.848
+q9711a04d,single_hop,2,"By eliminating mentions of particular items and places, in what manner does Anonymized Exemplar-CoT alter the think tag to make it more universal?",0.667,True,0.906
+mfbbe52cd,numeric,1,"According to 'Benchmarking Emergent Coordination in Large-Scale LLM Populations', what is the total number of cascades found within the MoltBook archive?",0.667,True,0.325
+mfbbe52cd,numeric,2,"How many cascades does the MoltBook archive contain, as specified in the paper 'Benchmarking Emergent Coordination in Large-Scale LLM Populations'?",0.667,True,0.385
+q84b23f7b,single_hop,1,"In order to increase the reliability of the autorater, what was the reason for removing 7 of the 33 rubric items from the dataset?",1.0,True,1.0
+q84b23f7b,single_hop,2,What prompted the removal of 7 out of 33 rubric items from the dataset to enhance the autorater's reliability?,1.0,False,1.0
