@@ -9,9 +9,9 @@ import argparse
 import random
 import re
 
-import config
-from client import Client, add_common_args
-from common import file_num, load_documents, pages_by_file, write_csv
+from src import config
+from src.client import Client, add_common_args
+from src.common import file_num, load_documents, pages_by_file, write_csv
 
 
 def abstract_query(title: str, pages: list[dict]) -> str:

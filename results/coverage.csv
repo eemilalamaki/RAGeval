@@ -1,0 +1,184 @@
+file,title,has_text,k,rank_abstract,reprobe_used,rank_body,hit,status
+001 - Attention Is All You Need.pdf,Attention Is All You Need,True,5,1,False,,True,200
+002 - More Agents Is All You Need.pdf,More Agents Is All You Need,True,5,1,False,,True,200
+003 - Can AI Expand the Human Mind.pdf,Can AI Expand the Human Mind?,True,5,1,False,,True,200
+004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf,The Real Barrier to LLM Agent Usability is Agentic ROI,True,5,1,False,,True,200
+005 - AI Agents That Matter.pdf,AI Agents That Matter,True,5,1,False,,True,200
+006 - Prompt engineering as a new 21st century skill.pdf,Prompt engineering as a new 21st century skill,True,5,1,False,,True,200
+007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf,A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities,True,5,1,False,,True,200
+008 - A Survey on Large Language Model based Autonomous Agents.pdf,A Survey on Large Language Model based Autonomous Agents,True,5,1,False,,True,200
+009 - A qualitative shift in AI capabilities.pdf,A qualitative shift in AI capabilities: A “bitter lesson” for human-AI interaction research?,True,5,1,False,,True,200
+010 - Measuring AI agent autonomy in practice.pdf,Measuring AI agent autonomy in practice,True,5,1,False,,True,200
+"011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf","Toward Efficient Agents: Memory, Tool learning, and Planning",True,5,1,False,,True,200
+012 - A warning about ‘model welfare’.pdf,A warning about ‘model welfare’,True,5,1,False,,True,200
+013 - The Value of Prompting Skills.pdf,The Value of Prompting Skills,True,5,1,False,,True,200
+014 - Kimi K2.5 Visual Agentic Intelligence.pdf,Kimi K2.5: Visual Agentic Intelligence,True,5,1,False,,True,200
+"015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf","Agentic AI: A Comprehensive Survey of Architectures, Applications, and Future Directions",True,5,1,False,,True,200
+016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf,A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications,True,5,1,False,,True,200
+017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf,ReAct: Synergizing Reasoning and Acting in Language Models,True,5,2,False,,True,200
+018 - What Should We Engineer in Prompts.pdf,What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use,True,5,1,False,,True,200
+019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf,On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models,True,5,1,False,,True,200
+020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf,When combinations of humans and AI are useful: A systematic review and meta-analysis,True,5,1,False,,True,200
+021 - Guidelines for Human-AI Interaction.pdf,Guidelines for Human-AI Interaction,True,5,1,False,,True,200
+"022 - Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design.pdf","Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design",True,5,1,False,,True,200
+023 - A model for types and levels of human interaction with automation.pdf,A model for types and levels of human interaction with automation,True,5,1,False,,True,200
+024 - The Metacognitive Demands and Opportunities of Generative AI.pdf,The Metacognitive Demands and Opportunities of Generative AI,True,5,1,False,,True,200
+025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf,Towards Mutual Theory of Mind in Human-AI Interaction: How Language Reflects What Students Perceive About a Virtual Teaching Assistant,True,5,1,False,,True,200
+026 - Artificial intelligence and the future of work_ Human-AI symbiosis in organizational decision making.pdf,Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making,True,5,,True,,False,200
+027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf,On the Theoretical Limitations of Embedding-Based Retrieval,True,5,1,False,,True,200
+028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf,Precise Zero-Shot Dense Retrieval without Relevance Labels,True,5,2,False,,True,200
+029 - Sufficient Context.pdf,Sufficient Context: A New Lens on Retrieval Augmented Generation Systems,True,5,1,False,,True,200
+030 - Language Models Do Not Embed Numbers Continuously.pdf,Language Models Do Not Embed Numbers Continuously,True,5,1,False,,True,200
+031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf,R-WoM: Retrieval-augmented World Model For Computer-use Agents,True,5,1,False,,True,200
+"032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf","The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling: A Survey",True,5,1,False,,True,200
+033 - A practical guide to building agents.pdf,A practical guide to building agents,True,5,1,False,,True,200
+034 - Building effective agents.pdf,Building effective agents,True,5,1,False,,True,200
+035 - Agent Design Patterns for Assistance Systems in various Domains.pdf,Agent Design Patterns for Assistance Systems in various Domains – a Survey,True,5,1,False,,True,200
+036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf,Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks,True,5,1,False,,True,200
+037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf,ReAct: Synergizing Reasoning and Acting in Language Models,True,5,1,False,,True,200
+038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf,Reflexion: Language Agents with Verbal Reinforcement Learning,True,5,1,False,,True,200
+039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf,Precise Zero-Shot Dense Retrieval without Relevance Labels,True,5,1,False,,True,200
+040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf,RAAS: LLM Agentic System Architecture Search with GRPO,True,5,1,False,,True,200
+041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf,ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models,True,5,1,False,,True,200
+042 - Self-Compacting Language Model Agents.pdf,Self-Compacting Language Model Agents,True,5,1,False,,True,200
+043 - Agent Harness for Large Language Model Agents.pdf,Agent Harness for Large Language Model Agents: A Survey,True,5,2,False,,True,200
+044 - Meta-Harness End-to-End Optimization of Model Harnesses.pdf,Meta-Harness: End-to-End Optimization of Model Harnesses,True,5,1,False,,True,200
+045 - Agentless.pdf,Agentless: Demystifying LLM-based Software Engineering Agents,True,5,1,False,,True,200
+046 - Automated Design of Agentic Systems.pdf,Automated Design of Agentic Systems,True,5,1,False,,True,200
+047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf,AgentBreeder: Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement,True,5,1,False,,True,200
+048 - CliffSearch Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery.pdf,CliffSearch: Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery,True,5,1,False,,True,200
+049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf,AgentSquare: Automatic LLM Agent Search in Modular Design Space,True,5,1,False,,True,200
+050 - ABSTRAL Automatic Design of Multi-Agent Systems Through Iterative Refinement and Topology Optimization.pdf,ABSTRAL: Automatic Design of Multi-Agent Systems Through Iterative Refinement and Topology Optimization,True,5,1,False,,True,200
+051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf,Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models,True,5,1,False,,True,200
+052 - Creating General User Models from Computer Use.pdf,Creating General User Models from Computer Use,True,5,1,False,,True,200
+053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf,Experience-Driven Exploration for Efficient API-Free AI Agents,True,5,1,False,,True,200
+054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf,Lumine: An Open Recipe for Building Generalist Agents in 3D Open Worlds,True,5,1,False,,True,200
+055 - Leveraging HyDE and RAG in Gemma LLM Framework for Enlightened Deep Learning Chatbots.pdf,Leveraging HyDE and RAG in Gemma LLM Framework for Enlightened Deep Learning Chatbots,True,5,1,False,,True,200
+056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf,ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory,True,5,1,False,,True,200
+057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf,HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs,True,5,1,False,,True,200
+058 - Agent Harness for Large Language Model Agents.pdf,Agent Harness for Large Language Model Agents: A Survey,True,5,1,False,,True,200
+059 - Learning from Online Videos at Inference Time for Computer-Use Agents.pdf,Learning from Online Videos at Inference Time for Computer-Use Agents,True,5,1,False,,True,200
+060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf,Division-of-Thoughts: Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents,True,5,1,False,,True,200
+061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf,Stop Wasting Your Tokens: Towards Efficient Runtime Multi-Agent Systems,True,5,1,False,,True,200
+062 - Why Do Multi-Agent LLM Systems Fail.pdf,Why Do Multi-Agent LLM Systems Fail?,True,5,1,False,,True,200
+063 - Towards a Science of Scaling Agent Systems.pdf,Towards a Science of Scaling Agent Systems,True,5,1,False,,True,200
+064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework,True,5,1,False,,True,200
+065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf,DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines,True,5,1,False,,True,200
+066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf,OctoTools: An Agentic Framework with Extensible Tools for Complex Reasoning,True,5,1,False,,True,200
+067 - Intent-Driven Network Management with Multi-Agent LLMs.pdf,Intent-Driven Network Management with Multi-Agent LLMs: The Confucius Framework,True,5,1,False,,True,200
+068 - Generative Agents Interactive Simulacra of Human Behavior.pdf,Generative Agents: Interactive Simulacra of Human Behavior,True,5,1,False,,True,200
+069 - Are LLM Agents Behaviorally Coherent Latent Profiles for Social Simulation.pdf,Are LLM Agents Behaviorally Coherent? Latent Profiles for Social Simulation,True,5,1,False,,True,200
+070 - LLM Social Simulations Are a Promising Research Method.pdf,LLM Social Simulations Are a Promising Research Method,True,5,1,False,,True,200
+071 - LLM Agents can Autonomously Hack Websites.pdf,LLM Agents can Autonomously Hack Websites,True,5,1,False,,True,200
+072 - AgentSociety 2 An Integrated Research Environment for Executable Social Science.pdf,AgentSociety 2: An Integrated Research Environment for Executable Social Science,True,5,,True,,False,200
+073 - ChatDev Communicative Agents for Software Development.pdf,ChatDev: Communicative Agents for Software Development,True,5,1,False,,True,200
+074 - Multi-Agent Collaboration via Evolving Orchestration.pdf,Multi-Agent Collaboration via Evolving Orchestration,True,5,1,False,,True,200
+075 - Simulating Eating Disorder Patients with LLMs Evaluating Psychological Persona Stability in Multi-Turn Conversations.pdf,Simulating Eating Disorder Patients with LLMs: Evaluating Psychological Persona Stability in Multi-Turn Conversations,True,5,1,False,,True,200
+076 - Simulating Teams with LLM Agents Interactive 2D Environments for Studying Human-AI Dynamics.pdf,Simulating Teams with LLM Agents: Interactive 2D Environments for Studying Human-AI Dynamics,True,5,1,False,,True,200
+077 - Agent Hospital A Simulacrum of Hospital with Evolvable Medical Agents.pdf,Agent Hospital: A Simulacrum of Hospital with Evolvable Medical Agents,True,5,1,False,,True,200
+078 - Whose Personae.pdf,Whose Personae? Synthetic Persona Experiments in LLM Research and Pathways to Transparency,True,5,1,False,,True,200
+079 - Modeling Earth-Scale Human-Like Societies with One Billion Agents.pdf,Modeling Earth-Scale Human-Like Societies with One Billion Agents,True,5,1,False,,True,200
+080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf,MatrAIx: Simulating the World with 8.3 Billion Persona Agents,True,5,1,False,,True,200
+081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf,Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments,True,5,1,False,,True,200
+082 - The Anatomy of a Personal Health Agent.pdf,The Anatomy of a Personal Health Agent,True,5,,True,,False,200
+083 - Towards autonomous medical artificial intelligence agents.pdf,Towards autonomous medical artificial intelligence agents,True,5,1,False,,True,200
+084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf,The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search,True,5,1,False,,True,200
+085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf,DeepScientist: Advancing Frontier-Pushing Scientific Findings Progressively,True,5,1,False,,True,200
+086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf,RhinoInsight: Improving Deep Research throughControl Mechanisms for Model Behavior and Context,True,5,1,False,,True,200
+087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf,What Does It Take to Be a Good AI Research Agent? Studying the Role of Ideation Diversity,True,5,1,False,,True,200
+088 - Towards Execution-Grounded Automated AI Research.pdf,Towards Execution-Grounded Automated AI Research,True,5,1,False,,True,200
+089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf,SwarmResearch: Orchestrating Coding Agents for Open-Ended Discovery,True,5,1,False,,True,200
+090 - Recursive self-improvement of AI research agents.pdf,Recursive self-improvement of AI research agents,True,5,1,False,,True,200
+"091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf","ResearchStudio-Reel: Automate the Last Mile of Research from Paper to Poster, Video, and Blog",True,5,1,False,,True,200
+092 - Reimagining research papers as interactive and reliable AI agents.pdf,Reimagining research papers as interactive and reliable AI agents,True,5,1,False,,True,200
+093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf,Can AI agents conduct open-ended AI research? Early evidence from two case studies,True,5,1,False,,True,200
+"094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf","ScienceFlow: A long-horizon agent for ML research, scientific discovery and beyond",True,5,1,False,,True,200
+095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf,What Happens During Autonomous Deep Research After the User Steps Away?,True,5,1,False,,True,200
+096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf,SlideGen: Collaborative Multimodal Agents for Scientific Slide Generation,True,5,1,False,,True,200
+097 - Clarus Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration.pdf,Clarus: Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration,True,5,1,False,,True,200
+098 - PaperBanana Automating Academic Illustration for AI Scientists.pdf,PaperBanana: Automating Academic Illustration for AI Scientists,True,5,1,False,,True,200
+099 - Democratizing AI scientists using ToolUniverse.pdf,Democratizing AI scientists using ToolUniverse,True,5,1,False,,True,200
+100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf,OmniScientist: An Omni-Modal Omni-Discipline AI Scientist,True,5,1,False,,True,200
+101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf,SciToolAgent: A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration,True,5,1,False,,True,200
+102 - A Survey of Vibe Coding with Large Language Models.pdf,A Survey of Vibe Coding with Large Language Models,True,5,1,False,,True,200
+103 - Answering Developer Questions with Annotated Agent-Discovered Program Traces.pdf,Answering Developer Questions with Annotated Agent-Discovered Program Traces,True,5,1,False,,True,200
+104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf,A Survey of Data Agents: Emerging Paradigm or Overstated Hype?,True,5,1,False,,True,200
+105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf,Exploring the role of large language models in the scientiﬁc method: from hypothesis to discovery,True,5,1,False,,True,200
+106 - SCP Accelerating Discovery with a Global Web of Autonomous Scientific Agents.pdf,SCP: Accelerating Discovery with a Global Web of Autonomous Scientific Agents,True,5,,True,,False,200
+107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf,LLM Agents as Social Scientists: A Human–AI Collaborative Platform for Social Science Automation,True,5,1,False,,True,200
+108 - IdeaScientist Orchestrating Agents for Grounded Scientific Ideation.pdf,IdeaScientist: Orchestrating Agents for Grounded Scientific Ideation,True,5,1,False,,True,200
+"109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf","PARNESS: A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cross-Run Knowledge Accumulation",True,5,1,False,,True,200
+110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf,AgenticData: An Agentic Data Analytics System for Heterogeneous Data,True,5,1,False,,True,200
+111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf,Apodex 1.1: Scaling Agentic Intelligence for Complex Work,True,5,1,False,,True,200
+112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf,Bilevel Autoresearch: Meta-Autoresearching Itself,True,5,1,False,,True,200
+113 - Why LLMs Aren't Scientists Yet Lessons from Four Autonomous Research Attempts.pdf,Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts,True,5,1,False,,True,200
+114 - EduAgentQG A Multi-Agent Workflow Framework for Personalized Question Generation.pdf,EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation,True,5,,True,,False,200
+115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf,Can AI Prompt Humans? Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awareness,True,5,1,False,,True,200
+116 - LARP Language-Agent Role Play for Open-World Games.pdf,LARP: Language-Agent Role Play for Open-World Games,True,5,1,False,,True,200
+117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf,Can Large Language Models Serve as Data Analysts? A Multi-Agent Assisted Approach for Qualitative Data Analysis,True,5,1,False,,True,200
+118 - RedAgent.pdf,RedAgent: An Autonomous Agent for Context-aware Red Teaming of LLM Jailbreaks,True,5,1,False,,True,200
+119 - Agents of Chaos.pdf,Agents of Chaos,True,5,1,False,,True,200
+120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf,A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics,True,5,1,False,,True,200
+121 - Context Engineering for AI Agents in Open-Source Software.pdf,Context Engineering for AI Agents in Open-Source Software,True,5,1,False,,True,200
+122 - Cradle.pdf,Cradle: Empowering Foundation Agents towards General Computer Control,True,5,,True,,False,200
+123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf,Confucius Code Agent: An Open-sourced AI Software Engineer at Industrial Scale,True,5,1,False,,True,200
+124 - Data Interpreter An LLM Agent For Data Science.pdf,Data Interpreter: An LLM Agent For Data Science,True,5,1,False,,True,200
+125 - Autodata An agentic data scientist to create high quality synthetic data.pdf,Autodata: An agentic data scientist to create high quality synthetic data,True,5,1,False,,True,200
+126 - ChoiceMates Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions.pdf,ChoiceMates: Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions,True,5,1,False,,True,200
+127 - Synthetic Arabic Medical Dialogues Using Advanced Multi-Agent LLM Techniques.pdf,Synthetic Arabic Medical Dialogues Using Advanced Multi-Agent LLM Techniques,True,5,1,False,,True,200
+128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf,Voyager: An Open-Ended Embodied Agent with Large Language Models,True,5,1,False,,True,200
+129 - The potential existential threat of large language models to online survey research.pdf,The potential existential threat of large language models to online survey research,True,5,1,False,,True,200
+130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf,Surfer 2: The Next Generation of Cross-Platform Computer Use Agents,True,5,1,False,,True,200
+131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf,From Generation to Attribution: Music AI Agent Architectures for the Post-Streaming Era,True,5,1,False,,True,200
+132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf,ShadAR: Real-time Prompting On-demand Visual Augmentation in Augmented Reality,True,5,1,False,,True,200
+133 - ReviewerToo Should AI Join The Program Committee A Look At The Future of Peer Review.pdf,ReviewerToo: Should AI Join The Program Committee? A Look At The Future of Peer Review,True,5,1,False,,True,200
+134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf,G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment,True,5,1,False,,True,200
+135 - Humanity's Last Exam.pdf,Humanity's Last Exam,True,5,1,False,,True,200
+136 - Vending-Bench A Benchmark for Long-Term Coherence of Autonomous Agents.pdf,Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents,True,5,1,False,,True,200
+137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf,Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation,True,5,1,False,,True,200
+138 - Self-Preference Bias in LLM-As-A-Judge.pdf,Self-Preference Bias in LLM-As-A-Judge,True,5,1,False,,True,200
+139 - Agent-as-a-Judge_ Evaluating Agents with Agents.pdf,Agent-as-a-Judge: Evaluating Agents with Agents,True,5,,True,,False,200
+140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf,Discovering Language Model Behaviors with Model-Written Evaluations,True,5,1,False,,True,200
+141 - τ2-Bench Evaluating Conversational Agents in a Dual-Control Environment.pdf,τ2-Bench: Evaluating Conversational Agents in a Dual-Control Environment,True,5,1,False,,True,200
+142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf,SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks,True,5,1,False,,True,200
+143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf,AstaBench: Rigorous Benchmarking of AI Agents with a Scientific Research Suite,True,5,1,False,,True,200
+144 - Agents' Last Exam.pdf,Agents' Last Exam,True,5,1,False,,True,200
+145 - Stop Comparing LLM Agents Without Disclosing the Harness.pdf,Stop Comparing LLM Agents Without Disclosing the Harness,True,5,1,False,,True,200
+146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf,Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows,True,5,1,False,,True,200
+147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf,EU-Agent-Bench: Measuring Illegal Behavior of LLM Agents Under EU Law,True,5,1,False,,True,200
+"148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf","Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",True,5,2,False,,True,200
+149 - Magentic Marketplace An Open-Source Environment for Studying Agentic Markets.pdf,Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets,True,5,1,False,,True,200
+150 - Test-Driven AI Agent Definition (TDAD) Compiling Tool-Using Agents from Behavioral Specifications.pdf,Test-Driven AI Agent Definition (TDAD): Compiling Tool-Using Agents from Behavioral Specifications,True,5,1,False,,True,200
+151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf,SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale,True,5,1,False,,True,200
+152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf,CreativityBench: Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing,True,5,1,False,,True,200
+153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf,RescueBench: Can Embodied Agents Save Lives in the Wild?,True,5,1,False,,True,200
+"154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf","Agents Are Systems, Not Models: Rethinking Agentic Evaluation",True,5,1,False,,True,200
+155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf,Task Contamination: Language Models May Not Be Few-Shot Anymore,True,5,1,False,,True,200
+156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf,WebArena: A Realistic Web Environment for Building Autonomous Agents,True,5,1,False,,True,200
+157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf,Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training,True,5,1,False,,True,200
+158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf,Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems,True,5,1,False,,True,200
+159 - AgentDojo A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.pdf,AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents,True,5,1,False,,True,200
+160 - Evaluating LLM Safety Across Child Development Stages A Simulated Agent Approach.pdf,Evaluating LLM Safety Across Child Development Stages: A Simulated Agent Approach,True,5,1,False,,True,200
+161 - Can Large Language Models Develop Gambling Addiction.pdf,Can Large Language Models Develop Gambling Addiction?,True,5,1,False,,True,200
+162 - Chain of Thought Monitorability A New and Fragile Opportunity for AI Safety.pdf,Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety,True,5,1,False,,True,200
+163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf,Agent2Agent Threats in Safety-Critical LLM Assistants: A Human-Centric Taxonomy,True,5,1,False,,True,200
+164 - AI Agent Traps.pdf,AI Agent Traps,True,5,1,False,,True,200
+165 - MELON.pdf,MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents,True,5,1,False,,True,200
+166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf,Claudini: Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs,True,5,1,False,,True,200
+167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf,The Emerged Security and Privacy of LLM Agent: A Survey with Case Studies,True,5,1,False,,True,200
+168 - AI Agents Enable Adaptive Computer Worms.pdf,AI Agents Enable Adaptive Computer Worms,True,5,1,False,,True,200
+169 - Ctrl-Z Controlling AI Agents via Resampling.pdf,Ctrl-Z: Controlling AI Agents via Resampling,True,5,1,False,,True,200
+170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf,MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval,True,5,1,False,,True,200
+171 - Towards Understanding Sycophancy in Language Models.pdf,Towards Understanding Sycophancy in Language Models,True,5,1,False,,True,200
+172 - Ethical Coordination of LLM Multi-Agent Systems.pdf,Ethical Coordination of LLM Multi-Agent Systems,True,5,1,False,,True,200
+173 - AI bots are flooding researchers with requests for money and time.pdf,AI bots are flooding researchers with requests for money and time,True,5,1,False,,True,200
+"174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf","Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents",True,5,1,False,,True,200
+175 - WOLF.pdf,WOLF: Werewolf-based Observations for LLM Deception and Falsehoods,True,5,1,False,,True,200
+176 - Emergence of human-like polarization among large language model agents.pdf,Emergence of human-like polarization among large language model agents,True,5,1,False,,True,200
+177 - Emergent Abilities of Large Language Models.pdf,Emergent Abilities of Large Language Models,True,5,1,False,,True,200
+178 - Molt Dynamics.pdf,Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations,True,5,2,False,,True,200
+179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf,Are Emergent Abilities in Large Language Models just In-Context Learning?,True,5,1,False,,True,200
+180 - Latent Collaboration in Multi-Agent Systems.pdf,Latent Collaboration in Multi-Agent Systems,True,5,1,False,,True,200
+"181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf","Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",True,5,1,False,,True,200
+182 - The Ethics of Advanced AI Assistants.pdf,The Ethics of Advanced AI Assistants,True,5,1,False,,True,200
+183 - We need a new ethics for a world of AI agents.pdf,We need a new ethics for a world of AI agents,True,5,1,False,,True,200

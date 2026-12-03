@@ -6,8 +6,8 @@ Responses go to data/raw/context.jsonl and data/raw/chat.jsonl. These first call
 import argparse
 import csv
 
-import config
-from client import Client, add_common_args
+from src import config
+from src.client import Client, add_common_args
 
 
 def main():

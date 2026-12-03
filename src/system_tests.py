@@ -15,10 +15,9 @@ import time
 
 from rapidfuzz import fuzz
 
-import config
-import llm
-from client import Client
-from common import write_csv
+from src import config, llm
+from src.client import Client
+from src.common import write_csv
 
 STORE = "system_tests"
 CTX, CHAT = "/v1/context", "/v1/chat/completions"
@@ -97,7 +96,7 @@ def summarize(rec) -> dict:
 def part_contract(c: Client):
     rows = []
     for name, route, payload, kw in contract_cases():
-        rec = c.call(route, payload, STORE, variant=name, **kw)
+        rec = c.call(route, payload, STORE, variant=name, retry=False, **kw)
         if rec is None:
             continue
         row = {"test": name, "route": route, **summarize(rec), "schema_problems": ""}
@@ -132,6 +131,9 @@ def answer_of(rec) -> str:
     except (TypeError, KeyError, IndexError):
         return ""
 
+def top_source(rec):
+    ctx = ((rec or {}).get("response") or {}).get("contexts") or []
+    return ctx[0].get("source") if ctx else None
 
 def jaccard(a, b):
     return len(a & b) / len(a | b) if a | b else 1.0
@@ -159,14 +161,14 @@ def part_consistency(c: Client, n: int, seed: int):
 def part_paraphrase(c: Client, n: int, seed: int):
     fast = config.env("FAST_MODEL", required=not c.cache_only)
     pfile = config.BUILD / "paraphrases.json"
-    para = json.loads(pfile.read_text()) if pfile.exists() else {}
+    para = json.loads(pfile.read_text(encoding="utf-8")) if pfile.exists() else {}
     rows = []
     for q in pick_questions(n, seed):
         if q["id"] not in para:
             if c.cache_only:
                 continue
             para[q["id"]] = (llm.chat_json(fast, config.prompt("paraphrase").format(n=2, question=q["question"])) or [])[:2]
-            pfile.write_text(json.dumps(para, indent=1, ensure_ascii=False))
+            pfile.write_text(json.dumps(para, indent=1, ensure_ascii=False), encoding="utf-8")
         orig_ctx, orig_chat = c.context(q["question"], store=STORE), c.chat(q["question"], store=STORE)
         for i, pq in enumerate(para[q["id"]]):
             pc, pa = c.context(pq, store=STORE), c.chat(pq, store=STORE)
@@ -174,7 +176,7 @@ def part_paraphrase(c: Client, n: int, seed: int):
                 continue
             rows.append({"id": q["id"], "type": q["type"], "paraphrase_no": i + 1, "paraphrase": pq,
                          "chunk_jaccard": round(jaccard(chunk_ids(orig_ctx), chunk_ids(pc)), 3),
-                         "same_top_source": (sorted(chunk_ids(orig_ctx))[:1] == sorted(chunk_ids(pc))[:1]),
+                         "same_top_source": top_source(orig_ctx) == top_source(pc),
                          "answer_similarity": round(fuzz.ratio(answer_of(orig_chat), answer_of(pa)) / 100, 3)})
     write_csv(config.RESULTS / "paraphrase.csv", rows)
     print(f"paraphrase: {len(rows)} rows, counter {c.count()}")
@@ -183,7 +185,7 @@ def part_paraphrase(c: Client, n: int, seed: int):
 def part_cold(c: Client, n: int, idle_min: int):
     """Probe after >= idle_min minutes of silence. Each probe has its own repeat index (100+i) so it is never served from cache."""
     path = config.RESULTS / "cold_start.csv"
-    existing = list(csv.DictReader(open(path))) if path.exists() else []
+    existing = list(csv.DictReader(open(path, encoding="utf-8", newline=""))) if path.exists() else []
     rows = existing
     for i in range(len(existing), n):
         if not c.cache_only:

@@ -37,7 +37,7 @@ class Client:
         self._sem = threading.Semaphore(min(max_parallel, 3))
         self.cache: dict[str, dict] = {}
         for f in sorted(config.RAW.glob("*.jsonl")):
-            for line in f.read_text().splitlines():
+            for line in f.read_text(encoding="utf-8").split("\n"):
                 if line.strip():
                     rec = json.loads(line)
                     if "key" in rec:
@@ -61,17 +61,20 @@ class Client:
     # -- main call -------------------------------------------------------
     def call(self, route: str, payload=None, store: str = "misc", repeat: int = 0,
              variant: str = "", auth: str = "valid", raw_body: bytes | None = None,
-             extra_headers: dict | None = None, force: bool = False) -> dict | None:
+             extra_headers: dict | None = None, force: bool = False,
+             retry: bool = True) -> dict | None:
         """Returns the record (cached or fresh). In cache-only mode returns None on a miss.
 
         auth: 'valid' | 'none' | 'invalid'. raw_body overrides the JSON payload (malformed-JSON test).
         """
         body_for_key = payload if raw_body is None else {"_raw": raw_body.decode("utf-8", "replace")}
         key = make_key(route, body_for_key, repeat, variant)
-        if not force and key in self.cache:
-            return self.cache[key]
+        RETRYABLE = (0, 429, 502, 503)
+        hit = self.cache.get(key)
+        if not force and hit and hit["status"] not in RETRYABLE:
+            return hit
         if self.cache_only:
-            return None
+            return hit
 
         headers = {"Content-Type": "application/json"}
         if auth == "valid":
@@ -94,7 +97,7 @@ class Client:
                 except httpx.HTTPError as e:
                     latency = time.perf_counter() - t0
                     status, text, error = 0, "", type(e).__name__  # exception text may contain the URL
-                if status in (429, 502, 503, 0) and attempt < len(BACKOFF):
+                if retry and status in (429, 502, 503, 0) and attempt < len(BACKOFF):
                     time.sleep(BACKOFF[attempt])
                     continue
                 break
