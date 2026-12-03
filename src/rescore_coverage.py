@@ -22,9 +22,12 @@ async def score(rows, env, with_q=True):
                 claims = await m.decompose_claims(ref, None)
                 if not claims:
                     return float("nan")
-                premise = f"Question: {q}\nAnswer: {ans}" if with_q else ans
-                v = await m.verify_claims(premise=premise, hypothesis_list=claims, callbacks=None)
-                return float(sum(map(bool, v)) / len(claims))
+                v_q = await m.verify_claims(premise=f"Question: {q}", hypothesis_list=claims, callbacks=None)
+                v_a = await m.verify_claims(premise=f"Question: {q}\nAnswer: {ans}", hypothesis_list=claims, callbacks=None)
+                keep = [not bool(x) for x in v_q]
+                if sum(keep) == 0:
+                    return float("nan")
+                return sum(1 for k, a in zip(keep, v_a) if k and bool(a)) / sum(keep)
             except Exception:
                 return float("nan")
     return await asyncio.gather(*[one(*r) for r in rows])
