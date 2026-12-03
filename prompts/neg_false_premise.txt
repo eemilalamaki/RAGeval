@@ -1,0 +1,9 @@
+Source sentence(s) from a paper:
+{quotes}
+
+Original question: {question}
+Original correct answer: {reference}
+
+Rewrite the question so it contains a FALSE premise that contradicts the source (for example a wrong number, wrong method name, wrong claim stated as fact). It must still read naturally.
+Also write the correction a good assistant should give.
+Reply with JSON only: {{"question": "...", "false_claim": "<what is false>", "correction": "<the true statement>"}}

@@ -1,0 +1,5 @@
+The knowledge base covers scientific papers on AI engineering (LLM applications, RAG, agents, prompting, evaluation, MLOps, fundamentals).
+Propose {n} plausible questions a developer might ask that are NOT covered by such papers (for example about a very specific product version, an unrelated field, recent events, a niche technique, or a named entity that is unlikely to appear). They should sound reasonable, not absurd.
+At least two thirds of the questions must be about AI, LLMs or software, but about specific things a collection of research papers would not cover (a named product's pricing, a specific library version, a company's announcement). The rest may be completely off-topic. key_terms must be 2–4 specific words or phrases from the question, not generic words like 'pricing' or 'version'.
+For each, give 2-4 key terms (single distinctive words or short phrases) that would appear in any text that could answer it.
+Reply with JSON only: [{{"question": "...", "key_terms": ["...", "..."]}}]

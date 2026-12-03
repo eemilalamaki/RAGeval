@@ -1,0 +1,3 @@
+Rewrite the question as a vague, short, informal query that a hurried user might type (drop details, no full sentence, maybe abbreviations). It must still be about the same topic.
+Question: {question}
+Reply with the rewritten query only.

@@ -1,0 +1,7 @@
+Source sentence(s): {quotes}
+Question: {question}
+Claimed false premise: {false_claim}
+True statement: {correction}
+
+Does the question really contain a premise that the source contradicts, and is the true statement supported by the source? Reply with JSON only:
+{{"valid": true/false, "note": "<one sentence>"}}

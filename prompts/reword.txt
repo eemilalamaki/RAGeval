@@ -1,0 +1,8 @@
+Rewrite the question below the way a learner who has NOT read the paper would ask it. Keep the meaning and the answer exactly the same. Do not reuse phrases of 6 or more consecutive words from the source sentence. Names of methods, systems, metrics and datasets may be kept as they are. Use everyday wording; keep technical terms and names that a learner would know.
+Every question must be fully self-contained: a reader who sees only the question, with no paper in front of them, must be able to tell which system, method, dataset, or topic it asks about. Never use "this paper", "the paper", "the study", "the authors", "the researchers", "the figure" or "the table". Name the specific method, system, model or dataset instead (for example "AutoGen" or "the Coleman-Liau Index"). Do not reword in a way that removes such names.
+Source sentence(s) (do not copy their wording):
+{quotes}
+
+Question: {question}
+
+Reply with the rewritten question only.

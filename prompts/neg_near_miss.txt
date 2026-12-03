@@ -1,0 +1,6 @@
+Below are pages from the paper "{title}". Write {n} questions about this paper that LOOK answerable and in scope, but ask for a specific detail the paper NEVER states (for example a hyperparameter, dataset size, hardware, author affiliation, or number it does not report). Check carefully that the paper really does not state it.
+Each question must name the paper's topic so it is self-contained. Give 2-4 key terms (distinctive words) the missing detail would involve.
+Reply with JSON only: [{{"question": "...", "key_terms": ["...", "..."]}}]
+
+PAGES:
+{pages}

@@ -1,0 +1,11 @@
+.env
+assignment-2.md
+papers/
+data/testset_build/pages.jsonl
+data/llm_cache/build.sqlite
+.venv/
+__pycache__/
+*.pyc
+PLAN.md
+/Evaluation-report.docx
+papers.zip

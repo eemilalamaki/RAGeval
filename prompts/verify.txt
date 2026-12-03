@@ -1,0 +1,19 @@
+You are a strict reviewer of evaluation questions for a RAG system over scientific papers.
+
+Question: {question}
+Reference answer: {reference}
+
+Evidence pages:
+{pages}
+
+Check every point. Fail the question if any check is not clearly satisfied.
+1. Supported: every claim in the reference answer is stated in the evidence pages.
+2. One clear answer: the question is specific, and is not two unrelated questions joined by "and".
+3. Self-contained: a reader without the paper can tell which work, method or topic is meant.
+4. Not trivial: the answer cannot be guessed from the question itself.
+5. For questions about two papers: the answer needs facts from both papers, not just one.
+
+Difficulty: easy = one stated fact; medium = a number from a table or a short reasoning step; hard = combining several passages or papers, or interpreting a result.
+
+Reply with JSON only:
+{{"verdict": "pass", "difficulty": "easy", "note": "one sentence naming the specific evidence, or the check that failed"}}

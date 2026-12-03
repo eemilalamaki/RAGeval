@@ -1,0 +1,7 @@
+Question: {question}
+
+Full text of the paper:
+{pages}
+
+Does this paper state or clearly imply the answer to the question anywhere? Reply with JSON only:
+{{"answer_present": true/false, "note": "<one sentence>"}}

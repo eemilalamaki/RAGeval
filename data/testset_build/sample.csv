@@ -1,0 +1,33 @@
+file,pages,chars,size_kb,error,reason,num,category,title
+025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf,14,94340,1240,,category,25,(Design for) Human-AI Interaction,Towards Mutual Theory of Mind in Human-AI Interaction: How Language Reflects What Students Perceive About a Virtual Teaching Assistant
+064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf,43,155956,3488,,category,64,AI Agent Frameworks,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework
+112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf,16,44910,609,,category,112,Applications: Analytics,Bilevel Autoresearch: Meta-Autoresearching Itself
+132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf,14,73727,9063,,category,132,Applications: Augmented Reality,ShadAR: Real-time Prompting On-demand Visual Augmentation in Augmented Reality
+122 - Cradle.pdf,68,218402,19178,,category,122,Applications: Computer Use,Cradle: Empowering Foundation Agents towards General Computer Control
+104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf,20,135629,5533,,category,104,Applications: Data Science,A Survey of Data Agents: Emerging Paradigm or Overstated Hype?
+126 - ChoiceMates Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions.pdf,25,124560,14579,,category,126,Applications: Decision-Making,ChoiceMates: Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions
+114 - EduAgentQG A Multi-Agent Workflow Framework for Personalized Question Generation.pdf,25,126404,4778,,category,114,Applications: Education,EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation
+128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf,42,118697,18389,,category,128,Applications: Embodied Agents,Voyager: An Open-Ended Embodied Agent with Large Language Models
+116 - LARP Language-Agent Role Play for Open-World Games.pdf,12,42959,4299,,category,116,Applications: Games,LARP: Language-Agent Role Play for Open-World Games
+082 - The Anatomy of a Personal Health Agent.pdf,148,350356,91544,,category,82,Applications: Healthcare,The Anatomy of a Personal Health Agent
+131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf,11,36714,2686,,category,131,Applications: Music,From Generation to Attribution: Music AI Agent Architectures for the Post-Streaming Era
+086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf,19,58321,1635,,category,86,Applications: Science,RhinoInsight: Improving Deep Research throughControl Mechanisms for Model Behavior and Context
+118 - RedAgent.pdf,16,93000,4667,,category,118,Applications: Security,RedAgent: An Autonomous Agent for Context-aware Red Teaming of LLM Jailbreaks
+071 - LLM Agents can Autonomously Hack Websites.pdf,11,43240,618,,category,71,Applications: Simulations,LLM Agents can Autonomously Hack Websites
+102 - A Survey of Vibe Coding with Large Language Models.pdf,92,419758,4133,,category,102,Applications: Software Development,A Survey of Vibe Coding with Large Language Models
+129 - The potential existential threat of large language models to online survey research.pdf,10,66464,8708,,category,129,Applications: Survey Research,The potential existential threat of large language models to online survey research
+125 - Autodata An agentic data scientist to create high quality synthetic data.pdf,28,103417,7384,,category,125,Applications: Synthetic Data,Autodata: An agentic data scientist to create high quality synthetic data
+041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf,25,78789,2492,,category,41,Building Agents,ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models
+"174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",16,46310,319,,category,174,Challenges: Other,"Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents"
+166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf,25,84874,1095,,category,166,Challenges: Safety and Security,Claudini: Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs
+178 - Molt Dynamics.pdf,14,35789,233,,category,178,Emergent Abilities and World Models,Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations
+182 - The Ethics of Advanced AI Assistants.pdf,273,1176667,16179,,category,182,Ethics,The Ethics of Advanced AI Assistants
+139 - Agent-as-a-Judge_ Evaluating Agents with Agents.pdf,47,137330,5036,,category,139,Evaluating Agents,Agent-as-a-Judge: Evaluating Agents with Agents
+012 - A warning about ‘model welfare’.pdf,84,191734,1231,,category,12,Fundamentals,A warning about ‘model welfare’
+019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf,21,70284,8315,,category,19,Prompt Engineering/Context Engineering,On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models
+029 - Sufficient Context.pdf,25,78271,948,,category,29,Retrieval-Augmented Generation,Sufficient Context: A New Lens on Retrieval Augmented Generation Systems
+048 - CliffSearch Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery.pdf,82,209392,2031,,category,48,Self-improvement/Evolution,CliffSearch: Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery
+021 - Guidelines for Human-AI Interaction.pdf,13,67324,1846,,category,21,(Design for) Human-AI Interaction,Guidelines for Human-AI Interaction
+065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf,32,107805,450,,category,65,AI Agent Frameworks,DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines
+054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf,51,172869,46320,,largest,54,Building Agents,Lumine: An Open Recipe for Building Generalist Agents in 3D Open Worlds
+176 - Emergence of human-like polarization among large language model agents.pdf,72,189741,44439,,largest,176,Emergent Abilities and World Models,Emergence of human-like polarization among large language model agents

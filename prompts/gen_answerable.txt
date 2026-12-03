@@ -1,0 +1,20 @@
+You write evaluation questions for a RAG system over scientific papers about AI engineering.
+
+Question type: {type_name}
+Type instructions: {type_instructions}
+
+Below are pages from the source document(s). Each page is marked [DOC: <file> | PAGE: <n>].
+Write {n} DIFFERENT questions of the given type that can be answered ONLY from this text.
+
+Rules:
+- The question must be self-contained: a reader who has not seen the paper must understand it. Never say "the paper", "the text", "this document" or "the authors" without naming the work.
+- The reference answer must be complete but short (1-3 sentences) and fully supported by the text.
+- "evidence" lists the exact supporting sentence(s), COPIED VERBATIM from the pages (no edits, no ellipses), each with its DOC file name.
+- Every question must be fully self-contained: a reader who sees only the question, with no paper in front of them, must be able to tell which system, method, dataset, or topic it asks about. Never use "this paper", "the paper", "the study", "the authors", "the researchers", "the figure" or "the table". Name the specific method, system, model or dataset instead (for example "AutoGen" or "the Coleman-Liau Index"). Do not reword in a way that removes such names.
+- Prefer questions starting with What, How, Which or Why. Avoid questions answerable by yes or no.
+
+Reply with JSON only:
+[{{"question": "...", "reference_answer": "...", "evidence": [{{"doc": "<file>", "quote": "<verbatim sentence>"}}]}}]
+
+PAGES:
+{pages}

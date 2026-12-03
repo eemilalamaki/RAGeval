@@ -1,0 +1,3 @@
+Write {n} different paraphrases of the question below. Keep the meaning identical; change the wording and sentence structure.
+Question: {question}
+Reply with JSON only: ["...", "..."]
