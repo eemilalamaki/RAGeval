@@ -1,0 +1,32 @@
+route,level,group,n,median_s,p90_s,max_s,small_n
+chat,all,ALL,102,0.78,1.66,3.34,False
+chat,type,adversarial,4,1.12,1.62,1.64,True
+chat,type,conceptual,10,1.24,1.96,2.38,False
+chat,type,false_premise,6,0.79,1.3,1.58,False
+chat,type,metadata,8,0.65,0.86,1.29,False
+chat,type,multi_hop_cross,10,1.39,2.57,3.0,False
+chat,type,multi_hop_single,10,1.07,2.03,3.34,False
+chat,type,numeric,14,0.63,0.86,1.2,False
+chat,type,robustness_typo,3,1.0,1.16,1.2,True
+chat,type,robustness_vague,3,1.31,1.73,1.83,True
+chat,type,single_hop,24,0.81,1.31,2.01,False
+chat,type,unanswerable_near_miss,5,0.6,0.65,0.66,False
+chat,type,unanswerable_oos,5,0.56,0.6,0.64,False
+context,all,ALL,102,0.3,0.35,3.27,False
+context,type,adversarial,4,0.31,0.32,0.32,True
+context,type,conceptual,10,0.27,0.31,0.31,False
+context,type,false_premise,6,0.3,1.79,3.27,False
+context,type,metadata,8,0.28,0.31,0.32,False
+context,type,multi_hop_cross,10,0.28,0.34,0.35,False
+context,type,multi_hop_single,10,0.3,0.33,0.36,False
+context,type,numeric,14,0.3,0.34,2.3,False
+context,type,robustness_typo,3,0.24,0.28,0.29,True
+context,type,robustness_vague,3,0.3,0.32,0.32,True
+context,type,single_hop,24,0.32,0.62,1.46,False
+context,type,unanswerable_near_miss,5,0.31,0.32,0.32,False
+context,type,unanswerable_oos,5,0.29,0.32,0.33,False
+chat,answer_length,short (3-23 words),34,0.61,0.67,0.75,False
+chat,answer_length,medium (24-83 words),35,0.79,1.31,3.34,False
+chat,answer_length,long (86-307 words),33,1.31,2.13,3.0,False
+chat minus context (paired),all,ALL,102,0.47,1.37,3.04,False
+context cold probes,cold,after 16 min idle,15,1.03,2.44,4.4,False
