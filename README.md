@@ -1,33 +1,57 @@
 # LiteratureExplorer evaluation
 
-## Setup
-Requires Python 3.13 (tested with 3.13 on Windows). Python 3.14 is not supported: the pinned `scikit-network==0.33.5` fails to build there on Windows without Microsoft C++ Build Tools.
+Black-box evaluation of the LiteratureExplorer RAG endpoint (answers over a collection of AI-engineering papers): a frozen 102-question test set, an LLM-judge rubric validated three ways, Ragas and ID-based retrieval metrics, a coverage probe and service tests (errors, consistency, paraphrase, latency, cold start). The written report is submitted separately; this repository holds the code, the frozen test set, the raw endpoint responses (`data/raw/`) and the judge caches, so all numbers in the report can be recomputed. The paper PDFs (`papers/`) and the extracted page text are not committed.
 
-Setup (Windows): `py -3.13 -m venv .venv`, then `.venv/Scripts/activate` and `pip install -r requirements.txt`.
-On Linux/macOS: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
-Create a file named `.env` in the repo root with the variables below, and fill in your own values (they are not in the repository):
-```
-ENDPOINT_URL=
-ENDPOINT_KEY=
-LEHMUS_URL=
-LEHMUS_KEY=
-JUDGE_MODEL=
-FAST_MODEL=
-EMBED_MODEL=
-```
-Never commit `.env`.
-Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<script>`
+## Setup
+
+Requires Python 3.13 (tested with 3.13 on Windows; the Linux/macOS commands are untested). Python 3.14 is not supported: the pinned `scikit-network==0.33.5` fails to build there on Windows without Microsoft C++ Build Tools.
+
+Windows (cmd or PowerShell):
+
+    py -3.13 -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+Linux/macOS:
+
+    python3.13 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Create a file named `.env` in the repo root with the variables below and fill in your own values (they are not in the repository; never commit `.env`):
+
+    ENDPOINT_URL=      # base URL of the LiteratureExplorer API
+    ENDPOINT_KEY=      # its API key
+    LEHMUS_URL=        # base URL of the university LLM service (OpenAI-compatible)
+    LEHMUS_KEY=        # its API key
+    JUDGE_MODEL=       # main judge and test-set verifier (GPT OSS 120B)
+    FAST_MODEL=        # second judge and question generator (Gemma4 26B)
+    EMBED_MODEL=       # embedding model name on the Lehmus service
+
+Commands: test-set scripts run as `python src/<script>.py`; evaluation scripts run as modules, `python -m src.<script>` (for example `python -m src.collect`; running `src/collect.py` directly fails on imports).
+
+## Reproduce without endpoint access
+
+Raw responses and judge calls are cached, so the results can be rebuilt offline. Use a dummy `.env` (any non-empty values) and run from the repo root:
+
+    python -m src.collect --cache-only
+    python -m src.coverage --cache-only
+    python -m src.system_tests --part consistency --cache-only
+    python -m src.id_metrics
+    python -m src.analyze
+
+Judge calls (`src.rubric`, `src.rescore_coverage`) replay from `data/llm_cache/`. Do not run `src/verify_testset.py` unless you want to rewrite `data/testset_build/rejects.csv` (it has no flags and only changes the row order).
 
 ## Pipeline
 
-| Order | Command | Needs |
+| Step | Command | Needs |
 |---|---|---|
-| 1 | `fetch_data.py --papers` | internet (~1 GB) |
-| 2 | `sample_docs.py` | papers/ |
-| 3 | `generate_questions.py [--types ..] [--limit N]` | VPN |
-| 4 | `verify_testset.py` (no flags; rewrites `data/testset_build/rejects.csv`, row order may change) | VPN (replays from cache) |
-| 5 | `negatives.py` | VPN |
-| 6 | add `data/manual_questions.csv`, then `build_testset.py` | VPN (or `--no-embed`) |
+| 1 | `python src/fetch_data.py --papers` | internet (~1 GB) |
+| 2 | `python src/sample_docs.py` | `papers/` |
+| 3 | `python src/generate_questions.py [--types ..] [--limit N]` | VPN |
+| 4 | `python src/verify_testset.py` (no flags; rewrites `data/testset_build/rejects.csv`, row order may change) | VPN (replays from cache) |
+| 5 | `python src/negatives.py` | VPN |
+| 6 | add `data/manual_questions.csv`, then `python src/build_testset.py` | VPN (or `--no-embed`) |
 | 7 | review `data/human_review.csv`, commit `data/testset.*` | manual (done) |
 | 8 | `python -m src.collect`, `python -m src.coverage`, `python -m src.system_tests --part contract/consistency/paraphrase/cold` (cold: `--n 15`, about 4 h) | endpoint (`--cache-only` replays `data/raw/`) |
 | 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results/rubric_gemma.csv` and `--tag rep2 --out results/rubric_rep2.csv`) | judge model; replays from `data/llm_cache` |
@@ -47,6 +71,8 @@ Ad-hoc scripts in `src/` (`check_*.py`, `find_tables.py`, `fill_reviews.py`, `pr
 
 Diagnosis tags the 32 answerable questions not labelled correct. Indexing: a gold paper is 082 or 122, which returned nothing in the coverage probes or for any of their questions. Retrieval: the gold paper was not retrieved, or neither a gold page nor half of the reference (context recall of at least 0.5) was. Generation: the evidence was retrieved but the answer is partial, incorrect or a refusal. The rules and thresholds are heuristics.
 
+Ragas metrics computed per answerable question (`results/ragas_scores.csv`): faithfulness, LLM context recall, answer relevancy, LLM context precision and factual correctness (F1). The report's findings use faithfulness, context recall and adjusted coverage; factual correctness (F1) is not used because it also penalises correct detail that the short reference lacks. Correctness itself comes from the custom rubric (correct / partial / incorrect / refusal), because no Ragas metric gives those labels or handles negative questions.
+
 Adjusted coverage is the share of the reference answer's claims that the answer supports, counting only claims the judge cannot already verify from the question alone. Two controls check the measure: scoring the reference answer against itself (positive control, should be close to 1) and scoring each question with another question's answer (shuffled control, should be close to 0). The judge model both extracts and verifies the claims, so the score depends on it.
 
 ## Evaluation after the freeze
@@ -62,12 +88,12 @@ Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
 ## Validation and known issues
 
 - Judge validation: second judge agrees with the main judge on 87.8% of answerable labels (four classes) and 96.3% on correct-or-not; a repeat of the main judge agrees with itself on 93.9%. The author's own labels on 11 cases flagged by automatic rules (`results/judge_check.csv`, column `author_label`) agree with the rubric on 7; these labels are not independent of the author.
-- Known test-set defect: `n14145eb5` is labelled false-premise, but the verifier's note says the question has no false premise. It stays in the raw results and is excluded from the false-premise rate (2 of 5 instead of 2 of 6). Human review covered 12 questions only, so other defects may remain. Also ambiguous: `qfe61683b` (GPT-4 hacking success rate): the paper's text gives 73.3% as the overall success rate (pass@5), while the 'overall success rate' column of Table 2 (pass@1) shows 42.7%, which the reference uses. The answer gave 73.3% and was labelled incorrect. `q4e414abc` (paper title): the reference uses the title on page 1, while the answer gave the file-name title, and was labelled partial. Both stay in the results unchanged.
+- Known test-set defect: `n14145eb5` is labelled false-premise, but the verifier's note says the question has no false premise. It stays in the raw results and is excluded from the false-premise rate (2 of 5 instead of 2 of 6). 
 - Page matching: documents are matched by leading number, pages strictly. A ±1 page tolerance is reported as a post-hoc sensitivity analysis. The gold pages are not offset globally: 7 of 82 rows differ by one page, probably because chunks are labelled with their starting page.
 - Secondary-source answers: some correct answers come from papers that cite the gold paper (for example CRADLE from papers 053 and 054). Answer correctness and gold-source retrieval are reported separately.
 - Retrieval metrics (ID-based and Ragas) use the contexts returned inside the chat responses; on the 12 rows checked, the context route returned identical chunks.
 - Paraphrases for the robustness test are LLM-generated and not validated. Answer text varies between identical requests (4 of 10 questions gave identical answers three times).
-- Cold start: 15 probes of `/v1/context`, each sent after 16 minutes idle, with no other endpoint calls during a run (8 probes at 17:06 to 18:58 Finnish time on 2026-12-03, 7 at 03:19 to 04:55 on 2026-12-04; `results/cold_start.csv` stores UTC). 8 of 15 took longer than the 95th percentile of warm context-route calls (0.57 s; warm median 0.30 s, n = 102). Slow probes took 1.0 to 4.4 s, the rest 0.38 to 0.50 s. Data: `results/cold_start.csv`.
+- Cold start: 15 probes of `/v1/context`, each sent after 16 minutes idle, with no other endpoint calls during a run (8 probes at 17:06 to 18:58 Finnish time on 2026-12-03, 7 at 03:19 to 04:55 on 2026-12-04; `results/cold_start.csv` stores UTC). 8 of 15 took longer than the 95th percentile of warm context-route calls (0.57 s; warm median 0.30 s, n = 102). Slow probes took 1.0 to 4.4 s, the rest 0.38 to 0.50 s.
 
 ## Coverage and unindexed papers
 
@@ -80,7 +106,7 @@ Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
 | Papers 082 and 122  | 8  | 2        | 6       | 0.00       | 0.00        | 0.25           |
 | All other questions | 74 | 48 (65%) | 6 (8%)  | 0.95       | 0.66        | 0.68           |
 
-- Recall figures exclude no questions; the split is a sensitivity analysis.
+- The split is a sensitivity analysis; recall figures elsewhere (including the report) use all questions.
 - Coverage hits show a paper is at least partly indexed, not fully indexed.
 
 ## Test set (frozen)
@@ -96,17 +122,16 @@ Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
   metadata 8, false_premise 6, unanswerable_oos 5, unanswerable_near_miss 5, adversarial 4,
   robustness_vague 3, robustness_typo 3.
 - 8 questions are hand-written (`data/manual_questions.csv`, `generation_method` manual).
-- Human review of 12 questions: `data/human_review.csv`. 12 of 12 reference answers correct;
-  11 questions sound, 1 ambiguous (q427b0ee0); 3 sound questions have minor issues.
+- Human review of 12 questions: `data/human_review.csv`. The sheet was filled in after the freeze commit (which contained it blank; it is not part of the hashed `data/testset.csv`). 12 of 12 reference answers correct; 11 questions sound, 1 ambiguous (q427b0ee0: "primary authors" versus a reference listing all authors); 5 sound questions have minor issues (q929378dd, q18ec33a5, qce1e12a9, qd315348f, q27ea8d68).
 - File 012 is Claude's constitution, listed under a different title in `documents.csv`.
 
 ## How the test set was built
 
-Document sampling (step 9). `python src/sample_docs.py` extracts the text of every PDF page with PyMuPDF (`data/testset_build/pages.jsonl`, not committed because of copyright and size), compares the PDF list with the document sheet (`results/papers_vs_sheet.csv`) and lists documents with under 300 characters of text per page (`results/low_text_documents.csv`). All 183 PDFs were read; 3 of 183 were duplicates; none was low-text and the sheet and files matched. It then samples 30 documents by cycling at random (seed 42) through the sheet's categories, so small categories count as much as large ones, and adds the three largest files (`data/testset_build/sample.csv`).
+Document sampling (pipeline step 2). `python src/sample_docs.py` extracts the text of every PDF page with PyMuPDF (`data/testset_build/pages.jsonl`, not committed because of copyright and size), compares the PDF list with the document sheet (`results/papers_vs_sheet.csv`) and lists documents with under 300 characters of text per page (`results/low_text_documents.csv`). All 183 PDFs were read; 3 of 183 were duplicates; none was low-text and the sheet and files matched. It then samples 30 documents by cycling at random (seed 42) through the sheet's categories, so small categories count as much as large ones, and adds the three largest files (`data/testset_build/sample.csv`).
 
 Rejected candidates (`data/testset_build/rejects.csv`). 49 candidates failed the evidence-quote check (numeric 14, single_hop 13, multi_hop_cross 10, conceptual 4, metadata 4, multi_hop_single 4), 1 failed rewording, 4 failed the overlap filter and 2 failed verification by GPT OSS 120B (166 of 168 candidates kept at that stage); 1 near-miss question failed the absence check. The evidence check removed the most numeric and cross-paper candidates, so the filters probably removed some table and number questions; the 8 hand-written questions partly offset this.
 
-Negative and robustness questions (step 12). `python src/negatives.py` (default settings, then `build_testset.py` trimmed each type to its quota; VPN needed for new LLM calls) builds five groups.
+Negative and robustness questions (pipeline step 5). `python src/negatives.py` (default settings, then `build_testset.py` trimmed each type to its quota; VPN needed for new LLM calls) builds five groups.
 
 - Out-of-scope (5): Gemma proposes plausible AI-engineering questions; one is kept only if none of its key terms appears in the extracted text of any paper.
 - Near-miss (5): Gemma proposes a question on a detail a sampled paper does not state. A script rejects it if all key terms co-occur on one page of that paper, and GPT OSS 120B must confirm the answer is absent from the first 120,000 characters of the paper.
