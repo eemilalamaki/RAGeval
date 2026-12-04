@@ -25,13 +25,13 @@ Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<
 | 1 | `fetch_data.py --papers` | internet (~1 GB) |
 | 2 | `sample_docs.py` | papers/ |
 | 3 | `generate_questions.py [--types ..] [--limit N]` | VPN |
-| 4 | `verify_testset.py` | VPN |
+| 4 | `verify_testset.py` (no flags; rewrites `data/testset_build/rejects.csv`, row order may change) | VPN (replays from cache) |
 | 5 | `negatives.py` | VPN |
 | 6 | add `data/manual_questions.csv`, then `build_testset.py` | VPN (or `--no-embed`) |
 | 7 | review `data/human_review.csv`, commit `data/testset.*` | manual (done) |
-| 8 | `collect.py`, `coverage.py`, `system_tests.py --part contract/consistency/paraphrase/cold` (cold: `--n 15`, about 4 h) | endpoint (`--cache-only` replays `data/raw/`) |
+| 8 | `python -m src.collect`, `python -m src.coverage`, `python -m src.system_tests --part contract/consistency/paraphrase/cold` (cold: `--n 15`, about 4 h) | endpoint (`--cache-only` replays `data/raw/`) |
 | 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results\rubric_gemma.csv` and `--tag rep2 --out results\rubric_rep2.csv`) | judge model; replays from `data/llm_cache` |
-| 10 | `python -m src.evaluate_ragas` | judge model; replays from cache |
+| 10 | `python -m src.evaluate_ragas` | judge model; LLM calls replay from `ragas_judge_model.sqlite`; response relevancy needs the embedding model (not cached); questions already in `results/ragas_scores.csv` are skipped |
 | 11 | `python -m src.rescore_coverage --out results\coverage_controls_adj.csv` | judge model; replays from cache |
 | 12 | `python -m src.id_metrics` | offline |
 | 13 | `python -m src.agreement` | offline |
@@ -51,7 +51,7 @@ Adjusted coverage is the share of the reference answer's claims that the answer 
 
 Evaluation-code changes made after the test set was frozen (none touch the test set; the SHA256 below is unchanged): package-style imports, UTF-8 and cache newline fixes, failed requests (status 0/429/502/503) retried and not cached, `retry=False` for contract tests, and a `--tag` option on `src/rubric.py` to repeat judge calls.
 
-Judge models: main = GPT OSS 120B, second = Gemma4 26B MoE. `data/llm_cache/judge.sqlite` is committed so judge calls replay without rerunning.
+Judge models: main = GPT OSS 120B, second = Gemma4 26B MoE. `data/llm_cache/judge.sqlite` (judge calls through `src/llm.py`, such as the rubric) and `data/llm_cache/ragas_judge_model.sqlite` (Ragas metrics and coverage scoring with the main judge) are committed so judge calls replay without rerunning.
 
 Outputs: `results/rubric_*.csv` (labels and reasons), `results/judge_agreement.csv`, `results/scores_by_type.csv` (bootstrap 95% intervals), `results/negatives.csv` (Wilson intervals), `results/page_offset_check.csv`, `results/latency.csv`, `results/cold_start.csv`, `results/diagnosis.csv`, `results/figures/`. Raw endpoint responses are in `data/raw/`.
 
@@ -101,6 +101,8 @@ Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
 ## How the test set was built
 
 Document sampling (step 9). `python src/sample_docs.py` extracts the text of every PDF page with PyMuPDF (`data/testset_build/pages.jsonl`, not committed because of copyright and size), compares the PDF list with the document sheet (`results/papers_vs_sheet.csv`) and lists documents with under 300 characters of text per page (`results/low_text_documents.csv`). All 183 PDFs were read; 3 of 183 were duplicates; none was low-text and the sheet and files matched. It then samples 30 documents by cycling at random (seed 42) through the sheet's categories, so small categories count as much as large ones, and adds the three largest files (`data/testset_build/sample.csv`).
+
+Rejected candidates (`data/testset_build/rejects.csv`). 49 candidates failed the evidence-quote check (numeric 14, single_hop 13, multi_hop_cross 10, conceptual 4, metadata 4, multi_hop_single 4), 1 failed rewording, 4 failed the overlap filter and 2 failed verification by GPT OSS 120B (166 of 168 candidates kept at that stage); 1 near-miss question failed the absence check. The evidence check removed the most numeric and cross-paper candidates, so the filters probably removed some table and number questions; the 8 hand-written questions partly offset this.
 
 Negative and robustness questions (step 12). `python src/negatives.py` (default settings, then `build_testset.py` trimmed each type to its quota; VPN needed for new LLM calls) builds five groups.
 
