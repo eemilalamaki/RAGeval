@@ -11,7 +11,7 @@ JUDGE_MODEL=
 FAST_MODEL=
 EMBED_MODEL=
 Never commit `.env`.
-text
+
 Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<script>`
 
 ## Evaluation after the freeze
@@ -29,7 +29,7 @@ Judge models: main = [model name], second = [model name]. `data/llm_cache/judge.
 
 Outputs: `results/rubric_*.csv` (labels and reasons), `results/judge_agreement.csv`, `results/scores_by_type.csv` (bootstrap 95% intervals), `results/negatives.csv` (Wilson intervals), `results/page_offset_check.csv`, `results/figures/`. Raw endpoint responses are in `data/raw/`.
 
-Request budget: [final count] of 950 used (counter in `data/raw/request_count.json`).
+Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
 
 ## Validation and known issues
 
@@ -39,7 +39,7 @@ Request budget: [final count] of 950 used (counter in `data/raw/request_count.js
 - Secondary-source answers: some correct answers come from papers that cite the gold paper (for example CRADLE from papers 053 and 054). Answer correctness and gold-source retrieval are reported separately.
 - The chat and context routes returned identical contexts on the 12 rows checked, so retrieval metrics use the context route.
 - Paraphrases for the robustness test are LLM-generated and not validated. Answer text varies between identical requests (4 of 10 questions gave identical answers three times).
-- Cold start: [idle interval, number of calls, no other endpoint calls during the run].
+- Cold start: 15 probes, each sent after 16 minutes of idle time, with no other endpoint calls during the run (8 in the afternoon of 2026-12-03, 7 overnight on 2026-12-04). 8 of 15 probes took longer than the 95th percentile of warm context-route calls (0.58 s; warm median 0.30 s, n = 102). Slow probes took 1.0 to 4.4 s and the rest 0.38 to 0.50 s. The effect shows in both runs; the cause cannot be confirmed from outside the service. Data: `results/cold_start.csv`.
 
 ## Coverage and unindexed papers
 
@@ -92,7 +92,7 @@ Evaluation stage:  `python -m src.<script> `     (collect, coverage, system_test
 | Command                                                                | Produces                                                                   |
 | ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | python -m src.evaluate_ragas                                           | results/ragas_scores.csv                                                   |
-| python -m src.rescore_coverage --out results\\coverage_controls_adj.csv | adjusted claim coverage with controls                                     |
+| python -m src.rescore_coverage --out results\coverage_controls_adj.csv | adjusted claim coverage with controls                                     |
 | python -m src.id_metrics                                               | results/id_metrics.csv                                                     |
 | python -m src.flag_cases                                               | results/judge_check_todo.csv; results/judge_check.csv is filled in by hand |
 
