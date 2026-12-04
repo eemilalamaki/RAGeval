@@ -18,3 +18,4 @@ report/*.docx
 .env.example
 
 *.tmp
+results/judge_check_todo.csv
