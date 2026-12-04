@@ -3,7 +3,7 @@
 ## Setup
 Requires Python 3.13 (tested with 3.13 on Windows). Python 3.14 is not supported: the pinned `scikit-network==0.33.5` fails to build there on Windows without Microsoft C++ Build Tools.
 
-Setup (Windows): `py -3.13 -m venv .venv`, then `.venv\Scripts\activate` and `pip install -r requirements.txt`.
+Setup (Windows): `py -3.13 -m venv .venv`, then `.venv/Scripts/activate` and `pip install -r requirements.txt`.
 On Linux/macOS: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 Create a file named `.env` in the repo root with the variables below, and fill in your own values (they are not in the repository):
 ```
@@ -30,9 +30,9 @@ Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<
 | 6 | add `data/manual_questions.csv`, then `build_testset.py` | VPN (or `--no-embed`) |
 | 7 | review `data/human_review.csv`, commit `data/testset.*` | manual (done) |
 | 8 | `python -m src.collect`, `python -m src.coverage`, `python -m src.system_tests --part contract/consistency/paraphrase/cold` (cold: `--n 15`, about 4 h) | endpoint (`--cache-only` replays `data/raw/`) |
-| 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results\rubric_gemma.csv` and `--tag rep2 --out results\rubric_rep2.csv`) | judge model; replays from `data/llm_cache` |
+| 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results/rubric_gemma.csv` and `--tag rep2 --out results/rubric_rep2.csv`) | judge model; replays from `data/llm_cache` |
 | 10 | `python -m src.evaluate_ragas` | judge model; LLM calls replay from `ragas_judge_model.sqlite`; response relevancy needs the embedding model (not cached); questions already in `results/ragas_scores.csv` are skipped |
-| 11 | `python -m src.rescore_coverage --out results\coverage_controls_adj.csv` | judge model; replays from cache |
+| 11 | `python -m src.rescore_coverage --out results/coverage_controls_adj.csv` | judge model; replays from cache |
 | 12 | `python -m src.id_metrics` | offline |
 | 13 | `python -m src.agreement` | offline |
 | 14 | `python -m src.analyze` | offline |
@@ -42,6 +42,8 @@ Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<
 | 18 | `python -m src.diagnose` | offline; writes `results/diagnosis.csv` |
 
 Latency uses the first uncached call for each of the 102 test questions on each route, sent one at a time (all status 200). Answer-length bins are terciles of the chat answer's word count. The 15 cold-start probes (`python -m src.system_tests --part cold --n 15`, 16 minutes idle before each, no other endpoint calls) are in `results/cold_start.csv`.
+
+Ad-hoc scripts in `src/` (`check_*.py`, `find_tables.py`, `fill_reviews.py`, `probe.py`, `probe2.py`, `smoke.py`) were one-off development checks and are not part of the pipeline above; the reported results come from the pipeline scripts. `probe.py` and `probe2.py` call the endpoint (their requests are included in the 564 counted).
 
 Diagnosis tags the 32 answerable questions not labelled correct. Indexing: a gold paper is 082 or 122, which returned nothing in the coverage probes or for any of their questions. Retrieval: the gold paper was not retrieved, or neither a gold page nor half of the reference (context recall of at least 0.5) was. Generation: the evidence was retrieved but the answer is partial, incorrect or a refusal. The rules and thresholds are heuristics.
 
