@@ -11,7 +11,7 @@ R = {
     "qce1e12a9": ("y", "y", "minor: paper and poll not named, slightly ambiguous"),
     "q929378dd": ("y", "y", "minor: labelled multi_hop_single but both parts are one passage on p30"),
     "q18ec33a5": ("y", "y", "minor: PDF artifact in question (abh¯ava), leaks 'result count'; p6 only an example sentence"),
-    "q27ea8d68": ("y", "y", "PENDING: confirm Bilevel outer-loop claim on p1-2 of the PDF"),
+    "q27ea8d68": ("y", "y", "minor: reference supported on p1-2; evidence quote covers only the first half (human-fixed search), outer-loop claim is in the abstract"),
     "q59d1ee8d": ("y", "y", "DS agent vs DE agent match page 2"),
     "q38bf5a69": ("y", "y", "PNAS 2025 vol 122 no 47 matches page 1"),
     "q427b0ee0": ("n", "y", "ambiguous: 'primary authors' but reference lists all 28 authors"),
