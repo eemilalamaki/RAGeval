@@ -30,7 +30,7 @@ REQUEST_CAP = 950  # hard cap on endpoint requests (assignment: ~1000)
 def env(name: str, required: bool = True) -> str:
     v = os.environ.get(name, "")
     if required and not v:
-        raise SystemExit(f"Missing {name} in .env (see .env.example)")
+        raise SystemExit(f"Missing {name} in .env (see README)")
     return v
 
 

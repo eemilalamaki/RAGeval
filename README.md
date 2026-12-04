@@ -2,7 +2,16 @@
 
 Setup (Windows): `python -m venv .venv`, then `.venv\Scripts\activate` and `pip install -r requirements.txt`.
 On Linux/macOS: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
-Copy `.env.example` to `.env` and fill it in. Never commit `.env` or `assignment-2.md`.
+Create a file named `.env` in the repo root with the variables below, and fill in your own values (they are not in the repository):
+ENDPOINT_URL=
+ENDPOINT_KEY=
+LEHMUS_URL=
+LEHMUS_KEY=
+JUDGE_MODEL=
+FAST_MODEL=
+EMBED_MODEL=
+Never commit `.env`.
+text
 Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<script>`
 
 ## Evaluation after the freeze
