@@ -16,3 +16,5 @@ src/scratch_*.py
 report/*.docx
 
 .env.example
+
+*.tmp
