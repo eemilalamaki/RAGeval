@@ -80,3 +80,11 @@ Recall figures exclude no questions; the split is a sensitivity analysis.
 
 Test set scripts:  `python src/<script>.py `     (fetch_data, sample_docs, generate_questions, verify_testset, negatives, build_testset)
 Evaluation stage:  `python -m src.<script> `     (collect, coverage, system_tests, and later scripts)
+| Command                                                                | Produces                                                                   |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| python -m src.evaluate_ragas                                           | results/ragas_scores.csv                                                   |
+| python -m src.rescore_coverage --out results\\coverage_controls_adj.csv | adjusted claim coverage with controls                                     |
+| python -m src.id_metrics                                               | results/id_metrics.csv                                                     |
+| python -m src.flag_cases                                               | results/judge_check_todo.csv; results/judge_check.csv is filled in by hand |
+
+ "Adjusted" means that claims already supported by the question alone are excluded, and a positive and a shuffled-answer control are reported

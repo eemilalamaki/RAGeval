@@ -12,7 +12,10 @@ import zlib
 
 from openai import OpenAI
 
-import config
+try:
+    from src import config
+except ImportError:
+    import config
 
 _lock = threading.Lock()
 _clients: dict = {}
