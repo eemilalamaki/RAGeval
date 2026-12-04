@@ -30,13 +30,13 @@ Test-set scripts: python `src/<script>.py`. Evaluation scripts: python -m `src.<
 | 6 | add `data/manual_questions.csv`, then `build_testset.py` | VPN (or `--no-embed`) |
 | 7 | review `data/human_review.csv`, commit `data/testset.*` | manual (done) |
 | 8 | `collect.py`, `coverage.py`, `system_tests.py --part contract/consistency/paraphrase/cold` (cold: `--n 15`, about 4 h) | endpoint (`--cache-only` replays `data/raw/`) |
-| 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results\rubric_gemma.csv` and `--tag rep2 --out results\rubric_rep2.csv`) | judge model; replays from `data llm_cache` |
+| 9 | `python -m src.rubric` (also `--judge-env FAST_MODEL --out results\rubric_gemma.csv` and `--tag rep2 --out results\rubric_rep2.csv`) | judge model; replays from `data/llm_cache` |
 | 10 | `python -m src.evaluate_ragas` | judge model; replays from cache |
 | 11 | `python -m src.rescore_coverage --out results\coverage_controls_adj.csv` | judge model; replays from cache |
 | 12 | `python -m src.id_metrics` | offline |
 | 13 | `python -m src.agreement` | offline |
 | 14 | `python -m src.analyze` | offline |
-| 15 | `python -m src.flag_cases` | offline; `results/judge_check.csv` is filled in by hand |
+| 15 | `python -m src.flag_cases` | offline; prints the flagged cases and writes `results/judge_check_todo.csv` (not tracked); `results/judge_check.csv` is filled in by hand |
 | 16 | `python -m src.pagecheck`, `python -m src.secondary`, `python -m src.secondary2` | offline |
 | 17 | `python -m src.latency` | offline; writes `results/latency.csv` |
 | 18 | `python -m src.diagnose` | offline; writes `results/diagnosis.csv` |
@@ -100,7 +100,7 @@ Request budget: 564 of 950 used (counter in `data/raw/request_count.json`).
 
 ## How the test set was built
 
-Document sampling (step 9). `python src/sample_docs.py` extracts the text of every PDF page with PyMuPDF (`data/testset_build/pages.jsonl`, not committed because of copyright and size), compares the PDF list with the document sheet (`results/papers_vs_sheet.csv`) and lists documents with under 300 characters of text per page (`results/low_text_documents.csv`). All 183 PDFs were read; none was low-text and the sheet and files matched. It then samples 30 documents by cycling at random (seed 42) through the sheet's categories, so small categories count as much as large ones, and adds the three largest files (`data/testset_build/sample.csv`).
+Document sampling (step 9). `python src/sample_docs.py` extracts the text of every PDF page with PyMuPDF (`data/testset_build/pages.jsonl`, not committed because of copyright and size), compares the PDF list with the document sheet (`results/papers_vs_sheet.csv`) and lists documents with under 300 characters of text per page (`results/low_text_documents.csv`). All 183 PDFs were read; 3 of 183 were duplicates; none was low-text and the sheet and files matched. It then samples 30 documents by cycling at random (seed 42) through the sheet's categories, so small categories count as much as large ones, and adds the three largest files (`data/testset_build/sample.csv`).
 
 Negative and robustness questions (step 12). `python src/negatives.py` (default settings, then `build_testset.py` trimmed each type to its quota; VPN needed for new LLM calls) builds five groups.
 

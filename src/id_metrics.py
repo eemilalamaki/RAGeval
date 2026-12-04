@@ -69,6 +69,7 @@ def main():
     T = pd.read_csv("data/testset.csv")
     T = T[T.answerable.map(truthy)]
     chat = load_chat()
+    # off is added to the RETRIEVED page: off +1 here equals s-1 in pagecheck.py
     for off in (-1, 0, 1):
         print("page offset", off, "mean page_recall", round(score(T, chat, off).page_recall.mean(), 3))
     df = score(T, chat, a.page_offset)

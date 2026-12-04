@@ -29,6 +29,7 @@ for i in d.id:
     g = gold(t.loc[i, "source_pages"])
     got = {(c["source"].split(" - ")[0].strip(), c["page"]) for c in ctx.get(q, [])}
     row = {"id": i, "type": t.loc[i, "type"]}
+    # s is added to the GOLD page: s-1 means retrieved page = gold page - 1 (chunk labelled with start page)
     for s in (-1, 0, 1):
         row[f"s{s}"] = sum((doc, p + s) in got for doc, p in g) / len(g) if g else None
     row["tol"] = sum(any((doc, p + s) in got for s in (-1, 0, 1)) for doc, p in g) / len(g) if g else None
