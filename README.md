@@ -1,8 +1,10 @@
 # LiteratureExplorer evaluation
 
-## Setup 
-Setup (Windows): `python -m venv .venv`, then `.venv\Scripts\activate` and `pip install -r requirements.txt`.
-On Linux/macOS: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+## Setup
+Requires Python 3.13 (tested with 3.13 on Windows). Python 3.14 is not supported: the pinned `scikit-network==0.33.5` fails to build there on Windows without Microsoft C++ Build Tools.
+
+Setup (Windows): `py -3.13 -m venv .venv`, then `.venv\Scripts\activate` and `pip install -r requirements.txt`.
+On Linux/macOS: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 Create a file named `.env` in the repo root with the variables below, and fill in your own values (they are not in the repository):
 ```
 ENDPOINT_URL=
